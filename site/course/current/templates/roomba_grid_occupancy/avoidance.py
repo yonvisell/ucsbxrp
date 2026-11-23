@@ -18,10 +18,12 @@ _TURNS = live.register_watch("avoidances", label="Avoidance turns")
 
 
 class Avoidance:
-    # One update per robot sample, using range, estimated pose and the measured map.
+    # Choose forward, scanning, reverse and turning motions from the measured
+    # range, estimated axle pose and occupancy map.
 
     def __init__(self, state):
-        # Start the first approach at the sampled time and heading.
+        # Start in forward motion. state is the first sampled robot state and
+        # provides the initial time, position and heading.
         self.random_state = int(RANDOM_SEED)
         self.phase = "forward"
         self.phase_started_ms = state.measurements.time_ms
@@ -32,13 +34,14 @@ class Avoidance:
         self.scan_headings = []
 
     def random_fraction(self):
-        # A reproducible draw between zero and one.
+        # Advance the seeded generator and return a fraction from 0 up to, but excluding, 1.
         self.random_state = (1664525 * self.random_state + 1013904223) & 0xFFFFFFFF
         return self.random_state / 4294967296.0
 
     def choose_heading(self, pose, grid):
-        # Prefer the longest forward segment permitted by known walls and occupied cells.
-        # Equal-length alternatives favor the smaller turn. The seed breaks left/right ties.
+        # Choose a heading in radians from pose using the occupied cells and walls
+        # in grid. Prefer the longest clear advance, then the smaller turn. If all
+        # candidates are blocked, return the first heading to inspect after turning.
         first_side = 1 if self.random_fraction() < 0.5 else -1
         variation = TURN_VARIATION_DEG * self.random_fraction()
         candidates = []
@@ -54,8 +57,9 @@ class Avoidance:
         return candidates[0].heading_rad
 
     def forward_is_clear(self, pose, reading, speed, grid):
-        # Check the current echo first. A longer reading still leaves the sides
-        # of the chassis to check against known walls and occupied cells.
+        # Check the latest range reading (mm, or None) and proposed forward speed
+        # (mm/s) at pose against the walls and occupied cells in grid. Return True
+        # for a clear advance. Print the reason when the robot must back away.
         threshold = OBSTACLE_DISTANCE_MM.value
         if reading is not None and reading <= threshold:
             print("Forward travel blocked by an echo at {:.1f} mm (obstacle reaction distance {:.0f} mm).".format(
@@ -70,13 +74,15 @@ class Avoidance:
         return False
 
     def aim(self, pose, heading, now):
-        # Save the next target heading and the error at the start of this turn.
+        # Set heading (rad) as the target from the current pose. Record the heading
+        # error and the current time now (ms) to detect stalled turns. Returns None.
         self.target_heading_rad = heading
         self.progress_error_rad = abs(wrap_angle_rad(heading - pose.heading_rad))
         self.phase_started_ms = now
 
     def command(self, state, grid):
-        # Use the current phase and one sensor/odometry sample to request the next motion.
+        # Choose one motion from the current robot state and measured grid. Update
+        # the driving phase and return a MotionCommand (speed in mm/s, turn rate in rad/s).
         pose, now = state.pose, state.measurements.time_ms
         reading = state.measurements.range_mm
         _RANGE.value = reading if reading is not None else "No echo"

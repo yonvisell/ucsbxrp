@@ -1,20 +1,32 @@
-# Classify floor cells from an ultrasound range estimate.
+# Update the occupancy grid using data from one ultrasound scan.
 
 from occupancy_map import FREE, OCCUPIED, UNKNOWN
-from settings import CLEAR_PASSES
+
+# Number of scans that must cross a previously occupied cell after its last hit
+# before the cell can be marked FREE.
+CLEAR_PASSES = 3
 
 
 def update_occupancy(grid, crossed_cells, hit_cell):
-    # Update grid (the persistent MeasuredMap) from one range estimate.
-    # crossed_cells contains the cell addresses the beam passed through, nearest
-    # first. It can be empty. hit_cell is the estimated surface cell, or None.
-    # Modify classifications and crossing counts in place. Return None.
+    # Update the occupancy grid using data from a new ultrasound scan.
+    # Inputs
+    #   grid           Occupancy grid. Read a cell's state (UNKNOWN, FREE, or
+    #                  OCCUPIED) with grid.state(cell). Set it with grid.set_state(cell, state).
+    #                  For each occupied cell, the grid also keeps a count of scans
+    #                  whose beam centerline crossed that cell since its last hit.
+    #   crossed_cells  Sequence of (column, row) indices of cells crossed by the
+    #                  beam centerline, nearest to farthest. Excludes hit_cell and may be empty.
+    #   hit_cell       (column, row) index of the cell containing the calculated
+    #                  point of reflection from an obstacle, or None if there is no obstacle cell.
+    # Output
+    #   None. The function updates grid in place.
 
-    # For each crossed cell, use grid.state(cell) to read its classification.
-    # A first crossing can mark an UNKNOWN cell FREE with grid.set_state.
-    # For an OCCUPIED cell, use the count returned by grid.count_clear_pass(cell)
-    # and the threshold CLEAR_PASSES. An already FREE cell needs no change.
+    # Loop over crossed_cells. For each cell, use previous = grid.state(cell)
+    # to determine how this scan affects its state.
+    #   UNKNOWN: Mark the cell FREE. A cell already marked FREE needs no change.
+    #   OCCUPIED: Call grid.increment_scan_count(cell) once. Mark the cell FREE
+    #             only when the returned count reaches CLEAR_PASSES.
 
-    # If hit_cell is present, grid.record_hit(hit_cell) marks it OCCUPIED
-    # and restarts its crossing count, even if crossed_cells is empty.
-    pass
+    # If hit_cell is not None, mark it OCCUPIED and use grid.reset_scan_count(hit_cell)
+    # to start its count at zero. Reset the count even if the cell was already occupied.
+    pass  # Replace this placeholder with your map update.

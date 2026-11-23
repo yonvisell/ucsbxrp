@@ -1,4 +1,4 @@
-# Map fresh ultrasound returns and guard the robot's next maneuver.
+# Update the occupancy grid from ultrasound scans and compute obstacle avoidance commands.
 
 from avoidance import Avoidance
 from map_example import show_cell_example

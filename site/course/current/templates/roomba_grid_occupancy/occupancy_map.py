@@ -9,7 +9,11 @@ _RELATIVE_TOLERANCE = 1e-6 if 1.0 + 1e-8 == 1.0 else 1e-12
 
 
 def echo_point(pose, range_mm, sensor_offset_mm, min_range_mm, max_range_mm):
-    # Estimate the echo position on the centerline of the ultrasound beam.
+    # Project one range estimate onto the beam centerline.
+    # Inputs: pose gives axle position (mm) and heading (rad). range_mm is measured
+    # from the sensor, sensor_offset_mm ahead of the axle. min_range_mm and
+    # max_range_mm bound the accepted range.
+    # Returns the calculated point of reflection (x, y) in mm, or None outside the accepted range or for a missing reading.
     if range_mm is None or not min_range_mm <= range_mm <= max_range_mm:
         return None
     distance = sensor_offset_mm + range_mm
@@ -18,10 +22,12 @@ def echo_point(pose, range_mm, sensor_offset_mm, min_range_mm, max_range_mm):
 
 
 class OccupancyMap:
-    # Store unknown, free and occupied cells in rows counted north from the southwest corner.
+    # Store the occupancy state of each grid cell. A cell index is a zero-based
+    # (column, row) pair counted east and north from the southwest corner.
 
     def __init__(self, bounds, cell_mm):
-        # Each row begins with empty masks for free and occupied cells.
+        # Initialize an unknown grid spanning bounds = (xmin, ymin, xmax, ymax)
+        # in arena coordinates (mm). cell_mm is the width of a square cell in mm.
         xmin, ymin, xmax, ymax = bounds
         if not isfinite(cell_mm) or cell_mm <= 0:
             raise ValueError("Cell width must be positive and finite.")
@@ -37,7 +43,8 @@ class OccupancyMap:
         self._changed = False
 
     def cell_at(self, x_mm, y_mm):
-        # Find the containing (column, row). An endpoint on a wall is in the edge cell.
+        # Return the (column, row) containing the arena position (x_mm, y_mm),
+        # or None outside the floor. Its outer boundary belongs to the edge cells.
         xmin, ymin, xmax, ymax = self.bounds
         if not (xmin <= x_mm <= xmax and ymin <= y_mm <= ymax):
             return None
@@ -46,12 +53,14 @@ class OccupancyMap:
         return column, row
 
     def cell_center(self, column, row):
-        # Convert a grid index to the world coordinates of its center on the lattice.
+        # Return the center (x, y) in mm of the full square at indices column, row.
         return (self.bounds[0] + (column + 0.5) * self.cell_mm,
                 self.bounds[1] + (row + 0.5) * self.cell_mm)
 
     def state(self, cell):
-        # Read the current evidence at (column, row).
+        # Read the cell's current occupancy state.
+        # Input: cell is a (column, row) pair.
+        # Output: UNKNOWN, FREE or OCCUPIED.
         column, row = cell
         if not (0 <= column < self.columns and 0 <= row < len(self.rows)):
             raise IndexError("Cell outside map")
@@ -63,7 +72,9 @@ class OccupancyMap:
         return UNKNOWN
 
     def set_state(self, cell, state):
-        # Replace the previous evidence in one cell and report whether it changed.
+        # Assign a new occupancy state to a cell.
+        # Inputs: cell is a (column, row) pair. state is UNKNOWN, FREE or OCCUPIED.
+        # Output: True if the stored state changed, False if it already had that value.
         if state not in (UNKNOWN, FREE, OCCUPIED):
             raise ValueError("Unknown cell state")
         if self.state(cell) == state:
@@ -80,14 +91,16 @@ class OccupancyMap:
         return True
 
     def mark_occupied(self, column, row):
-        # Mark a valid cell occupied and report whether its state changed.
+        # Mark the square at indices column, row OCCUPIED. Return True if it
+        # changed, or False if it was already occupied or lies outside the grid.
         if not (0 <= column < self.columns and 0 <= row < len(self.rows)):
             return False
         return self.set_state((column, row), OCCUPIED)
 
     def _directed_cell(self, x, y, ux, uy, epsilon):
-        # On an internal face choose the cell ahead of the ray. A ray along a face
-        # takes the same north/east cell as cell_at. Keep arena edges in the grid.
+        # Return the (column, row) just ahead of (x, y) mm along the unit direction
+        # (ux, uy). At a boundary use epsilon mm to resolve rounding. Along a grid
+        # line choose the north or east cell. Clip the result at the arena edge.
         xmin, ymin, _, _ = self.bounds
         shift_x = -epsilon if ux < 0 else epsilon
         shift_y = -epsilon if uy < 0 else epsilon
@@ -96,7 +109,13 @@ class OccupancyMap:
         return (min(self.columns - 1, max(0, col)), min(len(self.rows) - 1, max(0, row)))
 
     def beam_cells(self, pose, range_mm, sensor_offset_mm, min_range_mm, max_range_mm):
-        # Return the crossed cells and, separately, the estimated surface cell if it is on the map.
+        # Calculate the indices of the grid cells intersected by the beam centerline.
+        # Inputs: pose gives axle position (mm) and heading (rad). range_mm is the
+        # range estimate from the sensor, sensor_offset_mm ahead of the axle.
+        # min_range_mm excludes very short returns. max_range_mm limits the distance used for mapping.
+        # Returns (crossed_cells, hit_cell). crossed_cells lists (column, row) pairs
+        # from the sensor outward, excluding hit_cell. hit_cell is the index of the
+        # calculated point of reflection if it lies in the grid and within mapping range, else None.
         if range_mm is None or not isfinite(range_mm) or range_mm < min_range_mm:
             return [], None
         ux, uy = cos(pose.heading_rad), sin(pose.heading_rad)

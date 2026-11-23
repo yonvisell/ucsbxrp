@@ -1,21 +1,26 @@
-# Recorded sonar cells and the space needed for one reactive maneuver.
+# Update the occupancy grid from ultrasound scans and check clearance for a proposed motion.
 
 import json
 from math import ceil, cos, floor, pi, sin
 
 from occupancy_map import OCCUPIED, OccupancyMap
-from occupancy_update import update_occupancy
-from settings import (BEAM_HALF_ANGLE_DEG, CELL_MM, CLEAR_PASSES, MAP_RANGE_MM, MIN_RANGE_MM,
+from occupancy_update import CLEAR_PASSES, update_occupancy
+from settings import (BEAM_HALF_ANGLE_DEG, CELL_MM, MAP_RANGE_MM, MIN_RANGE_MM,
                       RESPONSE_TIME_S, SENSOR_OFFSET_MM, TURN_RADIUS_MM, WALL_TOLERANCE_MM)
 
+
+if type(CLEAR_PASSES) is not int or not 1 <= CLEAR_PASSES <= 255:
+    raise ValueError("Set CLEAR_PASSES in occupancy_update.py to a whole number from 1 to 255.")
 
 CONE_COS = cos(BEAM_HALF_ANGLE_DEG * pi / 180)
 CONE_SIN = sin(BEAM_HALF_ANGLE_DEG * pi / 180)
 
 
 def step_blocked(x, y, dx, dy, travel, left, bottom, right, top):
-    # Check a disk swept along the axle segment against one occupied cell.
-    # A step that increases distance from the outset lets the robot retreat.
+    # Test the disk enclosing the chassis as its axle moves from (x, y) by (dx, dy).
+    # travel is the signed distance along the heading. left, bottom, right and top
+    # bound one occupied square. All distances are in mm. Return True if the disk
+    # intersects the square, except when the motion starts by moving away.
     gx = x - min(max(x, left), right)
     gy = y - min(max(y, bottom), top)
     if gx * dx + gy * dy > 0:
@@ -38,20 +43,25 @@ def step_blocked(x, y, dx, dy, travel, left, bottom, right, top):
 
 
 class MeasuredMap(OccupancyMap):
-    # Accumulate sonar evidence and test occupied cells against the next maneuver.
+    # Maintain the measured occupancy grid and the crossing count for each cell.
+    # Check the chassis footprint against known walls and occupied cells.
 
     def __init__(self, bounds, boundary_walls=True, cell_mm=CELL_MM, range_includes_walls=None):
-        # Begin with unknown cells and a fresh ultrasound acquisition sequence.
+        # Set all cells to UNKNOWN. bounds = (xmin, ymin, xmax, ymax) is in mm,
+        # as is the cell width cell_mm. boundary_walls enables wall checks for motion.
+        # range_includes_walls specifies whether the sensor can receive perimeter
+        # echoes. Its default, None, uses the boundary_walls setting.
         super().__init__(bounds, cell_mm)
         self.boundary_walls = boundary_walls
-        # A custom floor can reflect sound at its perimeter even if the wheels can cross it.
+        # A custom floor can return an ultrasound echo from its perimeter even if the wheels can cross it.
         self._known_wall_echoes = boundary_walls if range_includes_walls is None else range_includes_walls
         self._clear_counts = bytearray(self.columns * len(self.rows))
         self._last_sequence = None
 
     @classmethod
     def for_world(cls, world):
-        # An open floor still has a finite display grid. Only a walled floor has wall clearance.
+        # Return an empty MeasuredMap for the selected world. Use its bounds in mm
+        # and the floor's wall settings in world.json.
         with open("world.json") as source:
             catalog = json.load(source)
         for floor in catalog["worlds"]:
@@ -60,22 +70,31 @@ class MeasuredMap(OccupancyMap):
                 return cls(world.bounds_mm, floor.get("boundary_walls", True), range_includes_walls=sense_walls)
         raise ValueError("Selected floor is missing from world.json")
 
-    def record_hit(self, cell):
-        # Another endpoint in this cell starts its count of contrary observations over.
+    def reset_scan_count(self, cell):
+        # Set the scan count for cell (column, row) to zero. Returns None.
         col, row = cell
         self._clear_counts[row * self.columns + col] = 0
-        self.set_state(cell, OCCUPIED)
 
-    def count_clear_pass(self, cell):
-        # Count one fresh beam crossing this occupied cell since its most recent hit.
+    def record_hit(self, cell):
+        # Mark cell (column, row) occupied and reset its scan count. Returns None.
+        self.set_state(cell, OCCUPIED)
+        self.reset_scan_count(cell)
+
+    def increment_scan_count(self, cell):
+        # Count one scan whose beam centerline crossed this occupied cell.
+        # cell is a (column, row) index. Return the updated count, up to CLEAR_PASSES.
         col, row = cell
         index = row * self.columns + col
         count = min(CLEAR_PASSES, self._clear_counts[index] + 1)
         self._clear_counts[index] = count
         return count
 
+    count_clear_pass = increment_scan_count  # Name used in earlier student projects.
+
     def wall_echo(self, pose, range_mm):
-        # Compare the echo arc with the walls at the pose where the range was acquired.
+        # Return True when a known wall could explain this range estimate.
+        # pose is the robot pose when the scan was taken. range_mm is measured
+        # from the sensor. Compare the beam's arc with the arena walls.
         ux, uy = cos(pose.heading_rad), sin(pose.heading_rad)
         x, y = pose.x_mm + SENSOR_OFFSET_MM * ux, pose.y_mm + SENSOR_OFFSET_MM * uy
         xmin, ymin, xmax, ymax = self.bounds
@@ -93,7 +112,9 @@ class MeasuredMap(OccupancyMap):
         return abs(nearest_gap) <= WALL_TOLERANCE_MM
 
     def observe(self, sequence, state):
-        # Use the acquisition pose once. A held or older reading cannot extend the map.
+        # Process each numbered scan once. sequence is the scan number (or None).
+        # state supplies the robot pose and range estimate for that scan.
+        # Return True if any cell changed state. Counting a crossing alone returns False.
         if sequence is None or (self._last_sequence is not None and sequence <= self._last_sequence):
             return False
         self._last_sequence = sequence
@@ -107,15 +128,18 @@ class MeasuredMap(OccupancyMap):
         return self._changed
 
     def can_move(self, pose, speed_mm_s):
-        # The controller tests forward travel, reverse travel or a turn in place (speed zero).
+        # Return True if the XRP can move from pose at signed speed_mm_s over the
+        # response interval. Zero speed checks room to turn about the axle midpoint.
         return self.blocking_feature(pose, speed_mm_s) is None
 
     def blocking_feature(self, pose, speed_mm_s):
-        # Check the distance the chassis could travel before a new command takes effect.
+        # Check motion from pose at signed speed_mm_s over the response interval.
+        # Return a wall name, an occupied (column, row) pair, or None for a clear path.
         return self.blockage_along(pose, speed_mm_s * RESPONSE_TIME_S)
 
     def blockage_along(self, pose, travel):
-        # Return a known wall or measured occupied cell within the swept chassis footprint.
+        # Check the space swept from the axle pose by signed travel (mm) along its
+        # heading. Return a wall name, an occupied (column, row) pair, or None.
         x, y = pose.x_mm, pose.y_mm
         dx, dy = travel * cos(pose.heading_rad), travel * sin(pose.heading_rad)
         xmin, ymin, xmax, ymax = self.bounds

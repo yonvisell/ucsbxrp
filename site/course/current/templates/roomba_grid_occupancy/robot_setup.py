@@ -6,7 +6,7 @@ from ucsb_xrp_reference import DifferentialDrive, Odometry, SensorProcessor, Whe
 
 
 def make_robot():
-    # Use the configured wheels and encoders to estimate motion and regulate wheel speed.
+    # Return the configured Robot with wheel odometry and wheel-speed control.
     config = ROBOT_CONFIG
     return Robot(config, XRPBot(config), SensorProcessor(config),
                  WheelSpeedController(config), DifferentialDrive(config), Odometry(config))

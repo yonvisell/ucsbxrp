@@ -7,10 +7,9 @@ from ucsb_xrp import RobotConfig, live
 CELL_MM = 50                 # Width of a square map cell.
 SENSOR_OFFSET_MM = 70        # Axle midpoint to the forward transducer.
 MIN_RANGE_MM = 20            # Shortest return accepted for mapping.
-MAP_RANGE_MM = 750           # Limit for projecting a hit or tracing observed-free cells.
+MAP_RANGE_MM = 750           # Farthest distance at which a beam contributes to the map.
 BEAM_HALF_ANGLE_DEG = 7.5    # Nominal ultrasound cone half-angle.
 WALL_TOLERANCE_MM = 5        # Perpendicular tolerance between the echo arc and a known wall.
-CLEAR_PASSES = 3             # Fresh crossings needed to overturn a previous endpoint.
 TURN_RADIUS_MM = 136         # Radius enclosing the 192.5 by 190.5 mm chassis.
 RESPONSE_TIME_S = 0.40       # Predict travel during sensing, control and motor response.
 
@@ -69,8 +68,6 @@ if not 0 < MIN_RANGE_MM < MAP_RANGE_MM or SENSOR_OFFSET_MM < 0:
     raise ValueError("Check the sensor offset and the minimum and maximum mapping ranges.")
 if not 0 <= BEAM_HALF_ANGLE_DEG < 90 or WALL_TOLERANCE_MM < 0:
     raise ValueError("Set the cone half-angle from 0 to under 90 degrees and the wall tolerance to zero or more.")
-if type(CLEAR_PASSES) is not int or not 1 <= CLEAR_PASSES <= 255:
-    raise ValueError("Set CLEAR_PASSES to a whole number from 1 to 255.")
 if not (TURN_RADIUS_MM > 0 and RESPONSE_TIME_S > 0 and 0 <= REVERSE_TIME_S <= MAX_REVERSE_TIME_S):
     raise ValueError("Check the chassis radius, response time and reverse durations.")
 if not (SCAN_SPACING_MM > 0 and SCAN_RADIUS_MM > 0 and 0 < SCAN_HALF_ANGLE_DEG < 90):
@@ -83,3 +80,9 @@ if not TURN_ANGLES_DEG or not 0 <= TURN_VARIATION_DEG < 180 or not all(
     raise ValueError("Each turn angle plus its variation must lie between 0 and 180 degrees.")
 if not TURN_LOOKAHEAD_MM or not all(distance > 0 for distance in TURN_LOOKAHEAD_MM):
     raise ValueError("Set one or more positive turn look-ahead distances in mm.")
+
+# Earlier versions of occupancy_update.py imported CLEAR_PASSES from settings.
+try:
+    from occupancy_update import CLEAR_PASSES
+except ImportError:
+    CLEAR_PASSES = 3  # Default for those earlier files while they are being imported.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="550" height="465" viewBox="0 0 460 389" role="img" aria-labelledby="title desc">
-  <title id="title">One range estimate and its possible bearings</title>
-  <desc id="desc">North is up and east is right. World shows the XRP turning southeast. A dark dot marks the axle midpoint. The white sensor-origin circle is 70 mm ahead, along the heading, 55 degrees clockwise from positive x. The sensor gives a 198 mm range estimate. The gold arc joins the possible reflecting points within 7.5 degrees on each side of the centerline. The black endpoint is the point selected by the centerline assumption.</desc>
+  <title id="title">Estimating the point of reflection on the beam centerline</title>
+  <desc id="desc">The sensor at S faces along the robot heading θ. The arc shows possible points of reflection at the measured range r. The program uses the point E on the beam centerline as its estimate of the point of reflection.</desc>
   <!-- Default Posts and boxes, completed Virtual XRP, acquisition 18.60 s. Crop starts at column 4, ends before 14; starts at row 3, ends before 12. A 50 mm cell spans 39 units. Robot image rendered from World addRobotModel with its orthographic camera and lighting at this pose. -->
   <style>
     text{font-family:"Helvetica Neue",Arial,sans-serif;fill:#26353c;font-size:18px}
@@ -22,7 +22,7 @@
   <text x="314" y="143" class="math halo" text-anchor="start">+x</text>
   <text x="183" y="36" class="math halo" text-anchor="middle">+y</text>
   <path class="ink" style="stroke-width:1.35" d="M268.576 136.733 A85 85 0 0 1 232.079 206.535"/>
-  <text x="271" y="173" class="math halo" text-anchor="start">θ = −55°</text>
+  <text x="271" y="173" class="math halo" text-anchor="start">θ</text>
   <path d="M183.576 136.733L214.732 181.571" fill="none" stroke="white" stroke-width="3.2"/>
   <path d="M183.576 136.733L214.732 181.571" fill="none" stroke="#475961" stroke-width="1.65"/>
   <path d="M214.732 181.571 L302.996 308.595" fill="none" stroke="white" stroke-width="2.8" opacity=".75"/>
@@ -32,18 +32,16 @@
   <circle cx="285.661" cy="319.029" r="2.45" fill="#765000"/>
   <path class="leader" d="M100 56 H117 L178 131"/>
   <text x="55" y="49" class="label halo" text-anchor="start">Axle midpoint</text>
-  <path class="leader" d="M169 225 H180 L210 186"/>
-  <text x="47" y="230" class="label halo" text-anchor="start">Sensor origin <tspan class="math">S</tspan></text>
-  <text x="47" y="251" class="detail halo" text-anchor="start">70 mm ahead</text>
+  <path class="leader" d="M186 225 H191 L211 186"/>
+  <text x="47" y="230" class="label halo" text-anchor="start">Sensor position <tspan class="math">S</tspan></text>
   <path class="leader" d="M309 221 H282 L261 247"/>
-  <text x="318" y="219" class="label halo" text-anchor="start">Range estimate</text>
-  <text x="318" y="241" class="detail halo" text-anchor="start">198 mm</text>
+  <text x="318" y="219" class="label halo" text-anchor="start">Range <tspan class="math">r</tspan></text>
   <path class="leader" d="M161 332 H236 L282 320"/>
-  <text x="59" y="327" class="label halo" text-anchor="start">Possible returns</text>
-  <text x="59" y="349" class="detail halo" text-anchor="start">±7.5° about the axis</text>
+  <text x="59" y="327" class="label halo" text-anchor="start">Possible points</text>
+  <text x="59" y="349" class="detail halo" text-anchor="start">of reflection</text>
   <path class="leader" d="M336 315 H324 L307 310"/>
-  <text x="342" y="310" class="label halo" text-anchor="start">Centerline</text>
-  <text x="342" y="331" class="label halo" text-anchor="start">endpoint <tspan class="math">E</tspan></text>
+  <text x="342" y="310" class="label halo" text-anchor="start">Point <tspan class="math">E</tspan></text>
+  <text x="342" y="331" class="label halo" text-anchor="start">on centerline</text>
   <circle cx="183.576" cy="136.733" r="4.1" id="axle-midpoint" fill="#263e49" stroke="white" stroke-width="1.3"/>
   <circle cx="214.732" cy="181.571" r="4" id="sensor-origin" fill="white" stroke="#304650" stroke-width="1.9"/>
   <circle cx="302.996" cy="308.595" r="4.5" id="estimated-endpoint" fill="#263e49" stroke="white" stroke-width="1.5"/>
