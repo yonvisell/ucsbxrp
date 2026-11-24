@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc">
   <title id="title">Occupancy grid update during a control step</title>
-  <desc id="desc">For each new ultrasound scan the program uses the robot pose and range estimate to determine crossed_cells and hit_cell. If the scan provides at least one crossed cell or a hit cell, the program calls update_occupancy. Each continuing control step computes the motion command from the robot pose, the latest range estimate and the occupancy grid.</desc>
+  <desc id="desc">For each new ultrasound scan the program uses the robot pose and range estimate to determine crossed_cells and hit_cell. If the scan provides at least one crossed cell or a hit cell, the program updates cell states and scan counts. Each continuing control step computes the motion command from the robot pose, the latest range estimate and the occupancy grid.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#43535c"/></marker>
   </defs>
@@ -27,7 +27,7 @@
   <text x="196" y="142">from the robot pose and range estimate.</text>
   <text x="196" y="205">Any crossed cells</text><text x="196" y="225">or a hit cell?</text>
   <text class="label" x="205" y="264">Yes</text><text class="label" x="346" y="202">No</text>
-  <text x="196" y="299">Call <tspan class="code">update_occupancy</tspan></text>
+  <text x="196" y="299">Update cell states &amp; scan counts</text>
   <text x="239" y="362">Compute the motion command from the robot pose,</text>
   <text x="239" y="383">latest range estimate and occupancy grid.</text>
 </svg>

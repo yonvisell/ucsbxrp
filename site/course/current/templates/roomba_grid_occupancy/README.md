@@ -57,9 +57,9 @@ hit_cell = (10, 4)
 
 ## Implementing update_occupancy
 
-Write your function in place of the final `pass` in [occupancy_update.py](occupancy_update.py). In Python, `pass` does nothing. It gives the unfinished function a valid body so you can run the starter before the map update is implemented.
+Replace the final `pass` in [occupancy_update.py](occupancy_update.py) with the body of your function. In Python, `pass` does nothing. It lets you run the starter before you implement the map update.
 
-In Figure 2 the beam centerline crosses only one corner of cell 2. An obstacle elsewhere in that cell could go undetected. For this reason, the map requires repeated crossings to clear a cell that was previously hit. The parameter `CLEAR_PASSES`, at the top of `occupancy_update.py`, is the number of scans that must cross that cell after its last hit before you mark it free. The default is three.
+Although a cell may have previously been marked as `OCCUPIED`, subsequent scans may observe it to be free: the beam can pass through the cell before reflecting from an obstacle farther away. In Figure 2, the beam centerline crosses only one corner of cell 2. An obstacle elsewhere in that cell could go undetected. For this reason, the map requires repeated crossings to clear a cell that was previously `OCCUPIED`. The parameter `CLEAR_PASSES`, at the top of `occupancy_update.py`, is the number of scans that must cross that cell after its most recent hit before you mark it `FREE`. The default is three. Each new hit resets that cell’s count to zero.
 
 1. **Update each cell in `crossed_cells`.** Read its previous state with `grid.state(cell)`. If the cell is unknown, mark it free. If it is already free, leave it unchanged. If it is occupied, call `grid.increment_scan_count(cell)` once and mark it free when the returned count reaches `CLEAR_PASSES`. A scan elsewhere in the arena leaves this cell’s count unchanged.
 2. **Update `hit_cell` if present.** Use `grid.set_state(hit_cell, OCCUPIED)` to mark the obstacle and `grid.reset_scan_count(hit_cell)` to set its count to zero. A new hit restarts the count even if the cell was already occupied. A scan can produce a hit with an empty `crossed_cells` sequence, or it can cross cells with no `hit_cell`.
