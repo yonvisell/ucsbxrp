@@ -278,6 +278,17 @@
     "published": true
   },
   {
+    "id": "delivery_mission",
+    "group": "newest-challenges",
+    "kind": "challenge",
+    "source": "templates/delivery_mission",
+    "label": "4 \u00b7 Delivery Mission",
+    "short_label": "4 \u00b7 Delivery Mission",
+    "summary": "Reach a delivery point while mapping unknown obstacles and using A* to plan detours.",
+    "entrypoint": "main.py",
+    "published": true
+  },
+  {
     "id": "new_challenge_4_mapped_route",
     "group": "newest-challenges",
     "kind": "challenge",
