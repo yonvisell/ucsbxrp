@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440pt" height="528pt" viewBox="0 0 440 528" role="img" aria-labelledby="figure-title figure-description" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#19272d">
 <title id="figure-title">From a waypoint clearance check to a grid search</title>
-<desc id="figure-description">The mission calls update_route to check the active leg. A clear leg retains the route. For a blocked leg, find_detour checks the direct leg to the delivery point. If it is clear, the delivery point is the only replacement waypoint. Otherwise search_grid calls expand_one repeatedly on a fixed grid until it finds a cell path or exhausts the open set. A usable cell path gives a clearance-checked waypoint route. The mission checks its first leg before driving.</desc>
+<desc id="figure-description">The control loop calls update_route to check the active leg. A clear leg retains the route. For a blocked leg, find_detour checks the direct leg to the delivery point. If it is clear, the delivery point is the only replacement waypoint. Otherwise search_grid calls expand_one repeatedly on a fixed grid until it finds a cell path or exhausts the open set. A usable cell path gives a clearance-checked waypoint route. The replanner checks its first leg before driving.</desc>
 <rect width="100%" height="100%" fill="white"/>
 <g transform="translate(10.08 517.88)">
 <rect x="164.63" y="-507.8" width="254.91" height="40.8" rx="12" fill="#e8f1f5" stroke="#456e80"/>

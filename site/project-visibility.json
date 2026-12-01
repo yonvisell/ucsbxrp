@@ -21,7 +21,7 @@
     "new_challenge_2_2_circular_driving": true,
     "new_challenge_2_arena_line_circuit": true,
     "new_challenge_3_waypoint_courier": true,
-    "delivery_mission": false,
+    "delivery_mission": true,
     "new_challenge_4_mapped_route": false,
     "new_challenge_5_out_and_back": false
   }

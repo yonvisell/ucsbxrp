@@ -1,5 +1,6 @@
 # Assemble the team's robot components with the library wheel-speed controller.
 from differential_drive import DifferentialDrive
+from grid_replanner import heuristic
 from localization import Localization
 from measured_map import MeasuredMap
 from occupancy_map import OCCUPIED
@@ -33,12 +34,14 @@ def make_robot():
 
 
 def check_mapping_and_search(planner):
-    # Before driving, call the two student functions that a clear arena might never exercise.
+    # Check the map update, goal heuristic and empty open set before driving.
     # A single test cell is independent of the mission map. The planner starts with an empty open set.
     sample = MeasuredMap((0, 0, 50, 50), cell_mm=50)
     cell = (0, 0)
     update_occupancy(sample, (), cell)
     if sample.state(cell) != OCCUPIED:
         raise ValueError("In occupancy_update.py, update_occupancy must mark hit_cell OCCUPIED.")
+    if heuristic(planner.clearance, 0, 0) != 0:
+        raise ValueError("In grid_replanner.py, heuristic must return zero when cell equals goal_cell.")
     if planner.expand_one(planner.clearance, 0, planner.open_set, planner.g, planner.parent) != []:
         raise ValueError("In grid_replanner.py, expand_one must return [] for an empty open set.")

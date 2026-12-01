@@ -7,6 +7,12 @@ NO_PARENT = -1           # The entry cell has no predecessor on its path.
 EXPANSIONS_PER_STEP = 4  # Service sensing and localization after this many A* expansions.
 
 
+def heuristic(grid, cell, goal_cell):
+    # Inputs: planning grid and the indices of the current cell and goal cell.
+    # Output: h, the estimated number of grid steps from cell to goal_cell (nonnegative integer).
+    raise NotImplementedError("Complete heuristic in grid_replanner.py")
+
+
 class GridReplanner:
     # Keep a clear waypoint leg or replace it with waypoints around mapped obstacles.
 
@@ -29,8 +35,9 @@ class GridReplanner:
         # Inputs
         #   axle, active_waypoint  Estimated axle position and current waypoint, each (x, y) in mm.
         # Output
-        #   None preserves the route. A list of (x, y) waypoints replaces it.
-        #   An empty list means no usable route to the delivery point was found.
+        #   If the active leg is clear, return None so the controller continues toward its waypoint.
+        #   If the leg is blocked, return the waypoints from find_detour(), in driving order.
+        #   find_detour() returns [] if it cannot connect the current position to the delivery point.
         # Test the segment to active_waypoint with self.clearance.clear_leg(axle, active_waypoint).
         # If it is obstructed, self.find_detour() plans from the axle to the original delivery point.
         raise NotImplementedError("Complete GridReplanner.update_route in grid_replanner.py")
@@ -42,8 +49,8 @@ class GridReplanner:
         #              and grid.row(cell) give its coordinates. grid.traversable_neighbors(cell)
         #              gives the side-adjacent cells that the chassis can safely reach in one step.
         #   goal_cell  Index of the cell connected to the delivery point for this search.
-        #   open_set   Cells awaiting expansion, ordered by f = g + h. Here h is the
-        #              Manhattan distance to goal_cell in steps. open_set.count is the number of entries.
+        #   open_set   Cells awaiting expansion, ordered by f = g + h. Call heuristic(grid, cell, goal_cell)
+        #              for the remaining cost h in steps. open_set.count is the number of entries.
         #   g          g[cell] is the best cost found from the entry, in grid steps.
         #              It starts at 0 for the entry and at grid.size for unreached cells.
         #   parent     parent[cell] is the preceding cell on that path. The entry has NO_PARENT.
@@ -58,6 +65,42 @@ class GridReplanner:
         # the neighbor's stored cost. A shorter path changes its cost, parent and priority.
         # Use open_set.insert_or_update(neighbor, priority) when the priority changes.
         raise NotImplementedError("Complete GridReplanner.expand_one in grid_replanner.py")
+
+    def check_upcoming_legs(self, waypoints, active):
+        # After an occupancy change, check the legs beyond the active waypoint on the updated map.
+        # Return replacement waypoints if a leg is blocked, or None to keep the route.
+        grid = self.clearance
+        for i in range(active, len(waypoints) - 1):
+            x, y = waypoints[i]
+            nx, ny = waypoints[i + 1]
+            if not grid.segment_clear(x, y, nx, ny, grid.measured.rows):
+                return self.find_detour()
+        return None
+
+    def regain_turn_space(self, state, distance, reverse_step):
+        # After a failed search, back along the recent approach only if the XRP lacks room to turn.
+        # distance is the available reverse distance in mm. reverse_step(speed) applies one
+        # command in mm/s and returns the updated robot state. Return True when replanning can resume.
+        grid = self.clearance.measured
+        pose = state.pose
+        if grid.can_move(pose, 0.0):
+            return False
+        start_x, start_y = pose.x_mm, pose.y_mm
+        elapsed = 0.0
+        while elapsed < 2.0:
+            pose = state.pose
+            if grid.can_move(pose, 0.0):
+                self.hold_position()
+                return True
+            # Leave one control interval to stop within the previously driven approach.
+            limit = distance - 35.0 * state.measurements.dt_s
+            if (limit <= 0 or (pose.x_mm - start_x) ** 2 + (pose.y_mm - start_y) ** 2 >= limit ** 2
+                    or not grid.can_move(pose, -35.0)):
+                break
+            state = reverse_step(-35.0)
+            elapsed += state.measurements.dt_s
+        self.hold_position()
+        return False
 
     def find_detour(self):
         # Supplied routing procedure. Return waypoints (x, y) in mm ending at self.goal,
@@ -126,7 +169,7 @@ class GridReplanner:
             self.g[cell] = grid.size  # A shortest path can use at most grid.size - 1 steps.
         self.g[entry] = 0
         self.parent[entry] = NO_PARENT
-        h = abs(grid.column(entry) - grid.column(goal_cell)) + abs(grid.row(entry) - grid.row(goal_cell))
+        h = heuristic(grid, entry, goal_cell)
         self.open_set.insert_or_update(entry, h)
         if self.search_display:
             self.search_display.begin(self, entry, goal_cell)

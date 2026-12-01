@@ -3,7 +3,7 @@ from grid_replanner import GridReplanner
 from measured_map import MeasuredMap
 from occupancy_display import SearchDisplay, publish_grid, publish_route
 from robot_setup import check_mapping_and_search, make_robot
-from settings import DELIVERY_X_MM, DELIVERY_Y_MM, GPS_TIMEOUT_S, MIN_RANGE_MM, POSITION_TOLERANCE_MM, RUN_LIMIT_S
+from settings import DELIVERY_X_MM, DELIVERY_Y_MM, GPS_TIMEOUT_S, POSITION_TOLERANCE_MM, RUN_LIMIT_S
 from supplied_settings import IS_PHYSICAL_XRP
 from ucsb_xrp import MotionCommand, STOP_COMMAND, elapsed_time_s, load_world
 from waypoint_follower import WaypointFollower
@@ -78,28 +78,10 @@ class DeliveryMission:
             x, y = self.follower.waypoints[active]
             print("Waypoint {}/{}: ({:.0f}, {:.0f}) mm".format(active + 1, len(self.follower.waypoints), x, y))
 
-    def regain_turn_space(self):
-        # A new occupied cell can overlap the disk needed for a turn. Back along the recent
-        # approach only while the swept chassis moves away from all nearby occupied cells.
-        pose = self.state.pose
-        if self.grid.can_move(pose, 0.0):
-            return False  # An unrelated search failure gives no reason to move backward.
-        distance = self.follower.reverse_distance(pose)
-        start_x, start_y, start_s = pose.x_mm, pose.y_mm, self.elapsed_s
-        reverse = MotionCommand(-35.0, 0.0)
-        while self.elapsed_s - start_s < 2.0:
-            pose = self.state.pose
-            if self.grid.can_move(pose, 0.0):
-                self.hold_position()
-                return True
-            # Reserve one control interval for stopping before reaching the end of the known approach.
-            limit = distance - abs(reverse.forward_speed_mm_s) * self.state.measurements.dt_s
-            if (limit <= 0 or (pose.x_mm - start_x) ** 2 + (pose.y_mm - start_y) ** 2 >= limit ** 2
-                    or not self.grid.can_move(pose, reverse.forward_speed_mm_s)):
-                break
-            self.step(reverse)
-        self.hold_position()
-        return False
+    def reverse_step(self, speed):
+        # Apply the backward speed requested by the replanner and return the new robot state.
+        self.step(MotionCommand(speed, 0.0))
+        return self.state
 
     def run(self):
         # Follow each checked leg. Return the reason for stopping and retain the final pose.
@@ -132,15 +114,19 @@ class DeliveryMission:
                 continue
             target = self.follower.waypoints[navigation.goal_index]
             dx, dy = pose.x_mm - self.checked_x, pose.y_mm - self.checked_y
-            if (target is not self.checked_target or self.grid.rows != self.checked_rows
+            map_changed = self.grid.rows != self.checked_rows
+            if (target is not self.checked_target or map_changed
                     or dx * dx + dy * dy >= ROUTE_CHECK_MM ** 2):
                 self.checked_target = target
                 self.checked_x, self.checked_y = pose.x_mm, pose.y_mm
                 self.checked_rows[:] = self.grid.rows
                 waypoints = self.planner.update_route((pose.x_mm, pose.y_mm), target)
+                if waypoints is None and map_changed:
+                    waypoints = self.planner.check_upcoming_legs(self.follower.waypoints, navigation.goal_index)
                 if waypoints is not None:
                     if not waypoints:
-                        if self.regain_turn_space():
+                        distance = self.follower.reverse_distance(self.state.pose)
+                        if self.planner.regain_turn_space(self.state, distance, self.reverse_step):
                             self.checked_target = None
                             continue
                         return "no clear route"
@@ -150,12 +136,7 @@ class DeliveryMission:
                     continue  # Check the replacement's first leg before commanding motion.
 
             if command.forward_speed_mm_s > 0:
-                distance = self.state.measurements.range_mm
-                if distance is not None and 0 < distance < MIN_RANGE_MM:
-                    return "obstacle within the minimum usable range"
                 self.follower.remember_forward(self.state.pose)
-            if command.forward_speed_mm_s and not self.grid.can_move(self.state.pose, command.forward_speed_mm_s):
-                return "insufficient clearance in the direction of travel"
             self.step(command)
 
 
