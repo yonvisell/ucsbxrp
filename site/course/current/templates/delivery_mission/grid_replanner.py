@@ -17,14 +17,15 @@ class GridReplanner:
         self.clearance = ClearanceMap(measured)
         self.goal = goal
         self.hold_position = hold_position
+        self.search_display = None  # Virtual XRP can record the actual A* queue.
         size = self.clearance.size  # Number of cells on the planning grid.
         self.g = array('i', [size] * size)           # Best path cost from the entry, in steps.
         self.parent = array('i', [NO_PARENT] * size)  # Preceding cell on each best path.
         self.open_set = OpenSet(size, self.g)         # Discovered cells awaiting expansion.
 
     def update_route(self, axle, active_waypoint):
-        # Decide whether to replace the current route. Called by the mission when the map,
-        # axle position or active waypoint changes enough to warrant a clearance check.
+        # Check the active leg when the waypoint or occupied cells change, or when the
+        # axle has moved ROUTE_CHECK_MM from the previous check in main.py.
         # Inputs
         #   axle, active_waypoint  Estimated axle position and current waypoint, each (x, y) in mm.
         # Output
@@ -41,9 +42,11 @@ class GridReplanner:
         #              and grid.row(cell) give its coordinates. grid.traversable_neighbors(cell)
         #              gives the side-adjacent cells that the chassis can safely reach in one step.
         #   goal_cell  Index of the cell connected to the delivery point for this search.
-        #   open_set   Priority queue of cells to examine. open_set.count is its current size.
-        #   g, parent  Arrays indexed by cell: best known cost in grid steps and preceding cell.
-        #              The entry has cost 0 and parent NO_PARENT. grid.size denotes an unreached cost.
+        #   open_set   Cells awaiting expansion, ordered by f = g + h. Here h is the
+        #              Manhattan distance to goal_cell in steps. open_set.count is the number of entries.
+        #   g          g[cell] is the best cost found from the entry, in grid steps.
+        #              It starts at 0 for the entry and at grid.size for unreached cells.
+        #   parent     parent[cell] is the preceding cell on that path. The entry has NO_PARENT.
         # Output
         #   Return None to continue searching, [] when the open set is exhausted, or the
         #   ordered list of cell indices from entry to goal_cell when the goal is selected.
@@ -51,9 +54,9 @@ class GridReplanner:
         # Check whether the queue has a cell to select before open_set.remove_lowest_priority().
         # If the selected cell is the goal, use the predecessors to recover the path in driving order.
         #
-        # For any other cell, consider one grid step to each traversable neighbor. Which steps
-        # improve g? Use the new cost and Manhattan distance to the goal to assign a priority
-        # with open_set.insert_or_update(neighbor, priority).
+        # For each traversable neighbor, compare the cost through the selected cell with
+        # the neighbor's stored cost. A shorter path changes its cost, parent and priority.
+        # Use open_set.insert_or_update(neighbor, priority) when the priority changes.
         raise NotImplementedError("Complete GridReplanner.expand_one in grid_replanner.py")
 
     def find_detour(self):
@@ -61,14 +64,17 @@ class GridReplanner:
         # or [] if no tested connection yields a route on the current map.
         grid = self.clearance
         axle = self.hold_position()
-        for attempt in range(2):
+        while True:
             if grid.clear_leg(axle, self.goal):
+                if self.search_display:
+                    self.search_display.path_ms = None  # This direct route uses no grid path.
                 return [self.goal]
             grid.snapshot()  # Keep the graph fixed while A* searches; motion checks use the live map.
             entries = grid.connections(axle, from_axle=True)
             exits = grid.connections(self.goal)
             latest_axle = axle
             isolated = []  # Entries from which none of the exits can be reached.
+            retry = False
             for exit_cell in exits:
                 disconnected = []  # Entries already known to have no path to this exit.
                 for entry in entries:
@@ -79,8 +85,22 @@ class GridReplanner:
                     if path:
                         route = grid.route_waypoints(path, latest_axle, self.goal)
                         if route is not None:
+                            # The axle can coast across a cell boundary while the wheels stop.
+                            # Start from its new nearest clear entry before commanding a return to the old one.
+                            if entry == entries[0] and route[0] == grid.center(entry):
+                                nearby = grid.connections(latest_axle, from_axle=True)
+                                if nearby and nearby[0] != entry:
+                                    retry = True
+                                    break
                             return route
-                    else:
+                        if (grid.measured.rows != grid.search_rows and
+                                grid.route_waypoints(path, latest_axle, self.goal, grid.search_rows) is not None):
+                            # This candidate was usable until the obstacles changed. Search the new map.
+                            retry = True
+                            break
+                        # If the candidate also fails on the search map, keep trying other entries.
+                        # A distant new echo alone cannot fix this axle-to-path connection.
+                    if not path:
                         # An exhausted open set identifies the entire region reachable from entry.
                         # Skip other entries in that region when they would repeat a failed search.
                         any_exit = any(self.g[cell] < grid.size for cell in exits)
@@ -88,13 +108,14 @@ class GridReplanner:
                         for cell in entries:
                             if self.g[cell] < grid.size:
                                 skip.append(cell)
-            # The latest map or pose can invalidate a path during a search. Try once more
-            # if either changed enough to affect the choice of endpoint connections.
+                if retry:
+                    break
+            # Declare no route only after testing the connections on a current map.
+            # hold_position keeps sensing and enforces the mission time limit during retries.
             moved = (latest_axle[0] - axle[0]) ** 2 + (latest_axle[1] - axle[1]) ** 2
-            if grid.measured.rows == grid.search_rows and moved <= CORNER_TOLERANCE_MM ** 2:
-                break
+            if not retry and grid.measured.rows == grid.search_rows and moved <= CORNER_TOLERANCE_MM ** 2:
+                return []
             axle = latest_axle
-        return []
 
     def search_grid(self, entry, goal_cell):
         # Supplied A* loop. entry and goal_cell are indices on one snapshot of the planning grid.
@@ -107,14 +128,20 @@ class GridReplanner:
         self.parent[entry] = NO_PARENT
         h = abs(grid.column(entry) - grid.column(goal_cell)) + abs(grid.row(entry) - grid.row(goal_cell))
         self.open_set.insert_or_update(entry, h)
+        if self.search_display:
+            self.search_display.begin(self, entry, goal_cell)
 
         # With unit steps and Manhattan distance, A* expands each cell at most once.
         # The final call can report exhaustion. The bound also catches a stalled student search.
         for count in range(1, grid.size + 2):
             path = self.expand_one(grid, goal_cell, self.open_set, self.g, self.parent)
             if path is not None:
+                if self.search_display:
+                    self.search_display.show(self, path)
                 return path
             if count % EXPANSIONS_PER_STEP == 0:
                 self.hold_position()
+                if self.search_display and (count == EXPANSIONS_PER_STEP or count % 16 == 0):
+                    self.search_display.show(self)
         raise RuntimeError("Check expand_one: select a minimum-priority cell, update only shorter "
                            "paths, and return [] when the open set is empty.")

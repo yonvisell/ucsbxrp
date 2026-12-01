@@ -10,6 +10,7 @@ class OpenSet:
         self.cells = array('i', [0] * size)        # The first count entries are open.
         self.priority = array('i', [-1] * size)    # Negative means absent from the open set.
         self.g = g                                # Used to break ties on f.
+        self.selections = None                    # Virtual Monitor may record removals in order.
         self.count = 0
 
     def clear(self):
@@ -39,4 +40,6 @@ class OpenSet:
         self.count -= 1
         self.cells[best] = self.cells[self.count]
         self.priority[selected] = -1
+        if self.selections is not None:
+            self.selections.append(selected)
         return selected

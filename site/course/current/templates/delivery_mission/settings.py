@@ -22,15 +22,15 @@ CRUISE_SPEED = live.number("navigation_cruise_speed_mm_s", CRUISE_SPEED_MM_S,
                            minimum=1.0, maximum=350.0, step=1.0, unit="mm/s", label="Cruise speed")
 STEERING_RATE = live.number("navigation_steering_rate_rad_s", STEERING_RATE_RAD_S,
                             minimum=0.01, maximum=4.0, step=0.01, unit="rad/s", label="Max. turn rate")
-SCAN_YAW_RATE_RAD_S = 0.45    # Peak steering modulation during a distant direct approach.
+SCAN_YAW_RATE_RAD_S = 0.45    # Peak steering modulation while driving toward a waypoint.
 SCAN_PERIOD_S = 2.5           # Period of one left-right sweep. Zero yaw rate disables it.
-SCAN_MIN_DISTANCE_MM = 350.0  # Return to ordinary waypoint tracking inside this distance.
+SCAN_MIN_DISTANCE_MM = 220.0  # Return to ordinary waypoint tracking inside this distance.
 
 CELL_MM = 50.0                # Measured occupancy cell width.
 SENSOR_OFFSET_MM = 70.0       # Forward distance from axle midpoint to ultrasound sensor.
 BEAM_HALF_ANGLE_DEG = 7.5
 MIN_RANGE_MM = 20.0
-MAP_RANGE_MM = 750.0
+MAP_RANGE_MM = 500.0          # Maximum distance from the sensor for mapping free space and obstacle hits.
 WALL_TOLERANCE_MM = 12.0      # Allowance when attributing an echo to a known wall.
 TURN_RADIUS_MM = 136.0        # Disk enclosing the rotating chassis.
 RESPONSE_TIME_S = 0.4         # Look-ahead for the measured-map motion guard.

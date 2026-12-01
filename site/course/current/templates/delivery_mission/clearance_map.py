@@ -7,6 +7,33 @@ TRACKING_ALLOWANCE_MM = 12   # Additional distance beyond the chassis footprint.
 CORNER_TOLERANCE_MM = 25     # Acceptance radius for an intermediate waypoint.
 
 
+def follows_grid_path(start, points, first, last):
+    # Travel along the proposed leg from t=0 to t=1. It must reach every
+    # skipped planning square in path order. Touching a square corner counts.
+    sx, sy = start
+    dx, dy = points[last][0] - sx, points[last][1] - sy
+    half = PLANNING_CELL_MM / 2
+    tx = half / abs(dx) if dx else 0
+    ty = half / abs(dy) if dy else 0
+    enter = 0
+    for i in range(first, last):
+        x, y = points[i]
+        leave = 1
+        if dx:
+            t = (x - sx) / dx
+            enter, leave = max(enter, t - tx), min(leave, t + tx)
+        elif abs(x - sx) > half:
+            return False
+        if dy:
+            t = (y - sy) / dy
+            enter, leave = max(enter, t - ty), min(leave, t + ty)
+        elif abs(y - sy) > half:
+            return False
+        if enter > leave + 1e-10:  # Allow roundoff where two grid lines meet.
+            return False
+    return True
+
+
 def segment_near_cell(x, y, dx, dy, length, left, bottom, right, top, radius, from_axle=False):
     # Return True if the segment comes within radius of this occupied rectangle (mm).
     # First test the two endpoints against their closest points on the rectangle.
@@ -129,30 +156,40 @@ class ClearanceMap:
         options.sort()
         return [pair[1] for pair in options]
 
-    def route_waypoints(self, path, axle, goal):
-        # Keep changes of grid direction and the exact delivery point. Return None if
-        # the live map or corner tolerance makes any required connection unusable.
-        turns = [self.center(path[0])]  # Entry center is needed only for some off-grid starts.
-        for i in range(1, len(path) - 1):
-            if path[i] - path[i - 1] != path[i + 1] - path[i]:
-                turns.append(self.center(path[i]))
-        if len(path) > 1:
-            turns.append(self.center(path[-1]))
-        if len(turns) > 1 and self.clear_leg(axle, turns[1]):
-            turns.pop(0)
-        previous = turns[-2] if len(turns) > 1 else axle
-        if self.segment_clear(previous[0], previous[1], goal[0], goal[1], self.measured.rows, len(turns) == 1):
-            turns[-1] = goal
-        elif turns[-1] != goal:
-            turns.append(goal)
-        while len(turns) > 1:
-            dx, dy = axle[0] - turns[0][0], axle[1] - turns[0][1]
-            if dx * dx + dy * dy > CORNER_TOLERANCE_MM ** 2:
-                break
-            turns.pop(0)  # The controller would accept this corner immediately.
-        previous = axle
-        for i, point in enumerate(turns):
-            if not self.segment_clear(previous[0], previous[1], point[0], point[1], self.measured.rows, i == 0):
+    def route_waypoints(self, path, axle, goal, rows=None):
+        # Starting at the actual axle, issue the farthest point along the A* path
+        # reachable by a straight leg that follows the cell path and clears the chassis.
+        # The final waypoint is the exact delivery position.
+        # rows defaults to the latest occupancy. The replanner can also test its search snapshot.
+        if rows is None:
+            rows = self.measured.rows
+        points = [self.center(cell) for cell in path]
+        if points[-1] != goal:
+            points.append(goal)
+        route = []
+        start = axle
+        first = 0
+        while first < len(points):
+            for i in range(len(points) - 1, first - 1, -1):
+                point = points[i]
+                if not follows_grid_path(start, points, first, i):
+                    continue
+                if self.segment_clear(start[0], start[1], point[0], point[1],
+                                      rows, not route):
+                    break
+            else:
                 return None
-            previous = point
-        return turns
+            # An entry already within the waypoint tolerance would be accepted immediately.
+            # Join the first grid edge a third of the way along it, if the chassis can reach it.
+            if i + 1 < len(points) and (point[0] - start[0]) ** 2 + (point[1] - start[1]) ** 2 <= CORNER_TOLERANCE_MM ** 2:
+                if i != 0 or len(path) < 2:
+                    return None
+                nx, ny = points[1]
+                point = ((2 * point[0] + nx) / 3, (2 * point[1] + ny) / 3)
+                if ((point[0] - start[0]) ** 2 + (point[1] - start[1]) ** 2 <= CORNER_TOLERANCE_MM ** 2
+                        or not self.segment_clear(start[0], start[1], point[0], point[1], rows, True)):
+                    return None
+            route.append(point)
+            start = point
+            first = i + 1
+        return route

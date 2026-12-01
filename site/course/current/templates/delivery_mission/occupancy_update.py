@@ -13,11 +13,11 @@ def update_occupancy(grid, crossed_cells, hit_cell):
     #   grid           Occupancy grid. Read a cell's state (UNKNOWN, FREE, or
     #                  OCCUPIED) with grid.state(cell). Set it with grid.set_state(cell, state).
     #                  For each occupied cell, the grid also keeps a count of scans
-    #                  whose beam centerline crossed that cell since its last hit.
-    #   crossed_cells  Sequence of (column, row) indices of cells crossed by the
-    #                  beam centerline, nearest to farthest. Excludes hit_cell and may be empty.
-    #   hit_cell       (column, row) index of the cell containing the calculated
-    #                  point of reflection from an obstacle, or None if there is no obstacle cell.
+    #                  whose free-space segment crossed that cell since its last hit.
+    #   crossed_cells  (column, row) indices along the beam centerline within MAP_RANGE_MM
+    #                  of the sensor, nearest to farthest. Excludes hit_cell and may be empty.
+    #   hit_cell       (column, row) index of the estimated obstacle position, or None
+    #                  if the scan has no obstacle hit within the same mapping range.
     # Output
     #   None. The function updates grid in place.
 
@@ -29,4 +29,4 @@ def update_occupancy(grid, crossed_cells, hit_cell):
 
     # If hit_cell is not None, mark it OCCUPIED and use grid.reset_scan_count(hit_cell)
     # to start its count at zero. Reset the count even if the cell was already occupied.
-    pass  # Replace this placeholder with your map update.
+    raise NotImplementedError("Copy your completed update_occupancy into occupancy_update.py.")

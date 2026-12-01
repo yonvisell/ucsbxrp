@@ -1,6 +1,9 @@
 # Assemble the team's robot components with the library wheel-speed controller.
 from differential_drive import DifferentialDrive
 from localization import Localization
+from measured_map import MeasuredMap
+from occupancy_map import OCCUPIED
+from occupancy_update import update_occupancy
 from sensor_processor import SensorProcessor
 from settings import (DRIVING_BIAS, DRIVING_DRIFT, ENCODER_COUNTS_PER_REVOLUTION,
                       GPS_HEADING_DRIFT_RAD, GPS_POSITION_DRIFT_MM, TRACK_WIDTH_MM,
@@ -27,3 +30,15 @@ def make_robot():
     robot = Robot(config, XRPBot(config), SensorProcessor(config), WheelSpeedController(config),
                   DifferentialDrive(config), localization, use_gps=True)
     return robot, localization
+
+
+def check_mapping_and_search(planner):
+    # Before driving, call the two student functions that a clear arena might never exercise.
+    # A single test cell is independent of the mission map. The planner starts with an empty open set.
+    sample = MeasuredMap((0, 0, 50, 50), cell_mm=50)
+    cell = (0, 0)
+    update_occupancy(sample, (), cell)
+    if sample.state(cell) != OCCUPIED:
+        raise ValueError("In occupancy_update.py, update_occupancy must mark hit_cell OCCUPIED.")
+    if planner.expand_one(planner.clearance, 0, planner.open_set, planner.g, planner.parent) != []:
+        raise ValueError("In grid_replanner.py, expand_one must return [] for an empty open set.")

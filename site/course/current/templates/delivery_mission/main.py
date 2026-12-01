@@ -1,18 +1,15 @@
 # Drive to the delivery position and replace a blocked route using the measured map.
 from grid_replanner import GridReplanner
 from measured_map import MeasuredMap
-from robot_setup import make_robot
-from settings import DELIVERY_X_MM, DELIVERY_Y_MM, GPS_TIMEOUT_S, MIN_RANGE_MM, RUN_LIMIT_S
+from occupancy_display import SearchDisplay, publish_grid, publish_route
+from robot_setup import check_mapping_and_search, make_robot
+from settings import DELIVERY_X_MM, DELIVERY_Y_MM, GPS_TIMEOUT_S, MIN_RANGE_MM, POSITION_TOLERANCE_MM, RUN_LIMIT_S
 from supplied_settings import IS_PHYSICAL_XRP
 from ucsb_xrp import MotionCommand, STOP_COMMAND, elapsed_time_s, load_world
 from waypoint_follower import WaypointFollower
 
-if not IS_PHYSICAL_XRP:
-    import json
-    from occupancy_display import publish_grid
-
 ROUTE_CHECK_MM = 25.0   # Recheck the approach as the estimated axle position changes.
-DISPLAY_PERIOD_S = 0.4  # Minimum interval between occupancy snapshots in Virtual XRP.
+DISPLAY_PERIOD_S = 1.0 if IS_PHYSICAL_XRP else 0.4  # Minimum interval between changed map snapshots.
 
 
 class MissionStopped(Exception):
@@ -29,17 +26,20 @@ class DeliveryMission:
         self.grid = MeasuredMap.for_world(world)  # Start with an empty map and the selected floor’s wall settings.
         self.destination = (DELIVERY_X_MM, DELIVERY_Y_MM)
         self.follower = WaypointFollower(self.destination)
+        self.elapsed_s = 0.0
         self.planner = GridReplanner(self.grid, self.destination, self.hold_position)
+        check_mapping_and_search(self.planner)
+        if not IS_PHYSICAL_XRP:
+            self.planner.search_display = SearchDisplay(lambda: round(1000 * self.elapsed_s))
         self.state = robot.start(world.initial_pose)
         self.start_ms = self.state.measurements.time_ms
-        self.elapsed_s = 0.0
         self.display_s = -DISPLAY_PERIOD_S
         self.map_dirty = True
         self.checked_target = None
         self.checked_x = self.state.pose.x_mm
         self.checked_y = self.state.pose.y_mm
         self.checked_rows = self.grid.rows[:]  # Occupied cells at the last route check.
-        self.route_origin = (self.checked_x, self.checked_y)
+        self.route_origin = None  # The first route is issued after the starting pose is available.
 
     def step(self, command):
         # Apply one motion command, update localization and map each numbered scan once.
@@ -55,8 +55,7 @@ class DeliveryMission:
                 raise MissionStopped("camera GPS fixes were lost or no longer accepted")
         if self.grid.observe(self.robot.range_sample_seq, self.state):
             self.map_dirty = True
-        if (not IS_PHYSICAL_XRP and self.map_dirty and
-                self.elapsed_s - self.display_s >= DISPLAY_PERIOD_S):
+        if self.map_dirty and self.elapsed_s - self.display_s >= DISPLAY_PERIOD_S:
             publish_grid(self.grid, round(1000 * self.elapsed_s))
             self.display_s = self.elapsed_s
             self.map_dirty = False
@@ -67,18 +66,17 @@ class DeliveryMission:
         return self.state.pose.x_mm, self.state.pose.y_mm
 
     def show_route(self, stopped=False):
-        # Report a route change. Virtual XRP receives the waypoints for the World view.
+        # Publish the waypoints when the route or active waypoint changes.
+        if self.route_origin is None:
+            return
         navigation = self.follower.navigation
         active = None if stopped or navigation.is_complete() else navigation.goal_index
-        if IS_PHYSICAL_XRP:
-            if active is not None:
-                x, y = self.follower.waypoints[active]
-                print("Waypoint {}/{}: ({:.0f}, {:.0f}) mm".format(active + 1, len(self.follower.waypoints), x, y))
-        else:
-            print("@delivery-route", json.dumps({
-                "tMs": round(1000 * self.elapsed_s), "from": self.route_origin,
-                "waypoints": self.follower.waypoints, "activeIndex": active,
-            }))
+        search = self.planner.search_display
+        publish_route(self.route_origin, self.follower.waypoints, active, round(1000 * self.elapsed_s),
+                      search.path_ms if search else None)
+        if IS_PHYSICAL_XRP and active is not None:
+            x, y = self.follower.waypoints[active]
+            print("Waypoint {}/{}: ({:.0f}, {:.0f}) mm".format(active + 1, len(self.follower.waypoints), x, y))
 
     def regain_turn_space(self):
         # A new occupied cell can overlap the disk needed for a turn. Back along the recent
@@ -108,10 +106,30 @@ class DeliveryMission:
         self.hold_position()
         while IS_PHYSICAL_XRP and self.localization.gps_capture_time_ms is None:
             self.hold_position()  # The common step checks the startup time limit for GPS.
+        self.route_origin = (self.state.pose.x_mm, self.state.pose.y_mm)
         self.show_route()
         navigation = self.follower.navigation
-        while not navigation.is_complete():
+        while True:
             pose = self.state.pose
+            # Delivery requires position only, even if a previously issued detour still has corners.
+            if (pose.x_mm - self.destination[0]) ** 2 + (pose.y_mm - self.destination[1]) ** 2 <= POSITION_TOLERANCE_MM ** 2:
+                return "delivered"
+            if navigation.is_complete():
+                return "controller finished outside the delivery tolerance"
+
+            # A recent attempt can have no echo in open space. Wait if the sensor has stopped updating.
+            age = self.robot.range_sample_age_s
+            if age is None or age > 0.5:
+                self.step(STOP_COMMAND)
+                continue
+            previous_index = navigation.goal_index
+            command = self.follower.command(self.state, self.elapsed_s)
+            if navigation.goal_index != previous_index:
+                # The controller accepted this corner. Check the new leg before driving it.
+                if not navigation.is_complete():
+                    self.show_route()
+                self.step(STOP_COMMAND)
+                continue
             target = self.follower.waypoints[navigation.goal_index]
             dx, dy = pose.x_mm - self.checked_x, pose.y_mm - self.checked_y
             if (target is not self.checked_target or self.grid.rows != self.checked_rows
@@ -131,13 +149,6 @@ class DeliveryMission:
                     self.show_route()
                     continue  # Check the replacement's first leg before commanding motion.
 
-            # The age identifies a recent sensor attempt. An attempt with no echo can mean open space.
-            age = self.robot.range_sample_age_s
-            if age is None or age > 0.5:
-                self.step(STOP_COMMAND)
-                continue
-            previous_index = navigation.goal_index
-            command = self.follower.command(self.state, self.elapsed_s)
             if command.forward_speed_mm_s > 0:
                 distance = self.state.measurements.range_mm
                 if distance is not None and 0 < distance < MIN_RANGE_MM:
@@ -146,10 +157,6 @@ class DeliveryMission:
             if command.forward_speed_mm_s and not self.grid.can_move(self.state.pose, command.forward_speed_mm_s):
                 return "insufficient clearance in the direction of travel"
             self.step(command)
-            if navigation.goal_index != previous_index:
-                self.show_route()
-
-        return "delivered"
 
 
 robot, localization = make_robot()
@@ -161,9 +168,8 @@ except MissionStopped as stop:
 finally:
     robot.stop()
 
-if result != "delivered":
-    mission.show_route(stopped=True)
-if not IS_PHYSICAL_XRP and mission.map_dirty:
+mission.show_route(stopped=True)
+if mission.map_dirty:
     publish_grid(mission.grid, round(1000 * mission.elapsed_s))
 pose = mission.state.pose
 print("Delivery mission: {}. Estimated axle position ({:.0f}, {:.0f}) mm, elapsed {:.1f} s.".format(

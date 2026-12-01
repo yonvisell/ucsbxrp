@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440pt" height="528pt" viewBox="0 0 440 528" role="img" aria-labelledby="figure-title figure-description" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#19272d">
+<title id="figure-title">From a waypoint clearance check to a grid search</title>
+<desc id="figure-description">The mission calls update_route to check the active leg. A clear leg retains the route. For a blocked leg, find_detour checks the direct leg to the delivery point. If it is clear, the delivery point is the only replacement waypoint. Otherwise search_grid calls expand_one repeatedly on a fixed grid until it finds a cell path or exhausts the open set. A usable cell path gives a clearance-checked waypoint route. The mission checks its first leg before driving.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g transform="translate(10.08 517.88)">
+<rect x="164.63" y="-507.8" width="254.91" height="40.8" rx="12" fill="#e8f1f5" stroke="#456e80"/>
+<text x="239.58" y="-489.15" text-anchor="start" font-weight="bold">update_route()</text>
+<text x="174.71" y="-474.15" text-anchor="start">Test clearance along the active leg.</text>
+<rect x="52.63" y="-427.5" width="110.91" height="46.8" rx="12" fill="white" stroke="#69787d"/>
+<text x="108.08" y="-407.85">Retain the</text>
+<text x="108.08" y="-389.85">current route.</text>
+<g stroke="#526268" stroke-width="1.1">
+<path d="M247.07,-466.51C222.95,-455.86 192.94,-442.6 166.99,-431.13" fill="none"/>
+<polygon points="168.17,-429.17 161.31,-428.62 166.33,-433.33" fill="#526268"/>
+</g>
+<text x="236.6" y="-444.65" font-size="13" fill="#34454d">clear</text>
+<rect x="187.88" y="-432" width="208.41" height="55.8" rx="12" fill="white" stroke="#69787d"/>
+<text x="245.58" y="-413.35" text-anchor="start" font-weight="bold">find_detour()</text>
+<text x="292.08" y="-398.35">Stop. Test the direct leg</text>
+<text x="292.08" y="-383.35">to the delivery point.</text>
+<g stroke="#526268" stroke-width="1.1">
+<path d="M292.08,-466.72C292.08,-458.8 292.08,-449.43 292.08,-440.41" fill="none"/>
+<polygon points="294.36,-440.44 292.08,-433.94 289.81,-440.44" fill="#526268"/>
+</g>
+<text x="315.33" y="-444.65" font-size="13" fill="#34454d">blocked</text>
+<rect x="32.13" y="-336.7" width="137.91" height="46.8" rx="12" fill="white" stroke="#69787d"/>
+<text x="101.08" y="-317.05">One waypoint:</text>
+<text x="101.08" y="-299.05">the delivery point.</text>
+<g stroke="#526268" stroke-width="1.1">
+<path d="M233.22,-375.73C209.08,-364.51 181.26,-351.58 157.39,-340.48" fill="none"/>
+<polygon points="158.48,-338.48 151.63,-337.8 156.56,-342.6" fill="#526268"/>
+</g>
+<text x="222.64" y="-353.85" font-size="13" fill="#34454d">clear</text>
+<rect x="192.38" y="-341.2" width="199.41" height="55.8" rx="12" fill="white" stroke="#69787d"/>
+<text x="244.46" y="-322.55" text-anchor="start" font-weight="bold">search_grid()</text>
+<text x="202.46" y="-307.55" text-anchor="start">Initialize A* at the entry cell</text>
+<text x="204.33" y="-292.55" text-anchor="start">on a snapshot of the map.</text>
+<g stroke="#526268" stroke-width="1.1">
+<path d="M292.08,-375.97C292.08,-367.62 292.08,-358.29 292.08,-349.48" fill="none"/>
+<polygon points="294.36,-349.73 292.08,-343.23 289.81,-349.73" fill="#526268"/>
+</g>
+<text x="315.33" y="-353.85" font-size="13" fill="#34454d">blocked</text>
+<rect x="0" y="-46.8" width="260.16" height="46.8" rx="12" fill="white" stroke="#69787d"/>
+<text x="130.08" y="-27.15">Issue the waypoints. Check the new</text>
+<text x="130.08" y="-9.15">active leg before driving.</text>
+<g stroke="#526268" stroke-width="1.1">
+<path d="M103.36,-289.71C108.51,-238.54 121.08,-113.72 126.96,-55.39" fill="none"/>
+<polygon points="129.22,-55.64 127.61,-48.94 124.69,-55.18" fill="#526268"/>
+</g>
+<rect x="175.88" y="-250.4" width="232.41" height="100.8" rx="12" fill="#e8f1f5" stroke="#456e80"/>
+<text x="243.71" y="-231.75" text-anchor="start" font-weight="bold">expand_one()</text>
+<text x="200.96" y="-216.75" text-anchor="start">Select an open cell with the</text>
+<text x="231.71" y="-201.75" text-anchor="start">smallest </text>
+<text x="290.96" y="-201.75" text-anchor="start" font-style="italic">f</text>
+<text x="295.46" y="-201.75" text-anchor="start"> = </text>
+<text x="313.46" y="-201.75" text-anchor="start" font-style="italic">g</text>
+<text x="321.71" y="-201.75" text-anchor="start"> + </text>
+<text x="339.71" y="-201.75" text-anchor="start" font-style="italic">h</text>
+<text x="347.96" y="-201.75" text-anchor="start">.</text>
+<text x="186.71" y="-186.75" text-anchor="start">At the goal cell, return the path.</text>
+<text x="185.96" y="-171.75" text-anchor="start">Otherwise test for shorter paths</text>
+<text x="213.71" y="-156.75" text-anchor="start">to reachable neighbors.</text>
+<g stroke="#526268" stroke-width="1.1">
+<path d="M292.08,-285.07C292.08,-277.01 292.08,-267.86 292.08,-258.63" fill="none"/>
+<polygon points="294.36,-258.7 292.08,-252.2 289.81,-258.7" fill="#526268"/>
+</g>
+<text x="338.96" y="-263.05" font-size="13" fill="#34454d">calls repeatedly</text>
+<rect x="165.38" y="-114.6" width="253.41" height="46.8" rx="12" fill="white" stroke="#69787d"/>
+<text x="292.08" y="-94.95">Convert the grid path to waypoints.</text>
+<text x="292.08" y="-76.95">Check each leg on the latest map.</text>
+<g stroke="#526268" stroke-width="1.1">
+<path d="M292.08,-149.35C292.08,-140.36 292.08,-131.23 292.08,-122.99" fill="none"/>
+<polygon points="294.36,-123.24 292.08,-116.74 289.81,-123.24" fill="#526268"/>
+</g>
+<text x="343.83" y="-127.25" font-size="13" fill="#34454d">goal cell selected</text>
+<text x="260" y="-49" font-size="13" fill="#34454d">legs clear</text>
+<g stroke="#526268" stroke-width="1.1">
+<path d="M235.87,-67.37C222.26,-61.84 207.6,-55.89 193.67,-50.23" fill="none"/>
+<polygon points="194.88,-48.26 188,-47.93 193.17,-52.48" fill="#526268"/>
+</g>
+</g>
+</svg>

@@ -59,10 +59,15 @@ class WaypointFollower:
             navigation.set_config(navigation_config(tolerance))
         goal = navigation.current_goal()
         command = navigation.update(state.pose, state.measurements.dt_s)
-        if SCAN_YAW_RATE_RAD_S and len(self.waypoints) == 1 and command.forward_speed_mm_s > 0:
-            # Sweep the sensor while driving a long direct leg. Center the steering on the delivery bearing.
+        if SCAN_YAW_RATE_RAD_S and command.forward_speed_mm_s > 0:
+            # Sweep the sensor on long forward legs, including detours. Steer toward the waypoint near each corner.
             dx, dy = goal.x_mm - state.pose.x_mm, goal.y_mm - state.pose.y_mm
             if dx * dx + dy * dy > SCAN_MIN_DISTANCE_MM ** 2:
-                rate = command.steering_rate_rad_s + SCAN_YAW_RATE_RAD_S * sin(2 * pi * elapsed_s / SCAN_PERIOD_S)
-                return MotionCommand(command.forward_speed_mm_s, clamp(rate, -STEERING_RATE.value, STEERING_RATE.value))
+                limit = STEERING_RATE.value
+                steering = clamp(command.steering_rate_rad_s, -limit, limit)
+                # Leave the same steering range on either side of the waypoint command.
+                room = limit - abs(steering)
+                amplitude = clamp(SCAN_YAW_RATE_RAD_S, -room, room)
+                rate = steering + amplitude * sin(2 * pi * elapsed_s / SCAN_PERIOD_S)
+                return MotionCommand(command.forward_speed_mm_s, rate)
         return command

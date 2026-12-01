@@ -116,6 +116,23 @@ summary::marker {
   font-weight: 400;
 }
 
+:is(.markdown-preview, .documentation-markdown) .delivery-file-inventory table {
+  font-size: 0.94em;
+  line-height: 1.35;
+}
+
+:is(.markdown-preview, .documentation-markdown)
+  .delivery-file-inventory
+  :is(th, td) {
+  padding: 3px 6px;
+}
+
+:is(.markdown-preview, .documentation-markdown)
+  .delivery-file-inventory
+  :is(th, td):first-child {
+  width: 38%;
+}
+
 :is(.markdown-preview, .documentation-markdown) .navigation-behaviors table {
   display: table;
   table-layout: auto;
