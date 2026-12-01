@@ -98,6 +98,13 @@ summary::marker {
   font-weight: 700;
 }
 
+.file-role-copy,
+.project-file-reference.file-role-copy,
+.file-role-copy code {
+  color: var(--blue);
+  font-weight: 400;
+}
+
 .config-file,
 .config-file code,
 .file-role-configure,

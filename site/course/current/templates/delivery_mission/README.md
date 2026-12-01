@@ -4,7 +4,7 @@
 
 **Drive the XRP from the start box to the delivery point without contacting an obstacle or arena wall.** Obstacle locations are unknown. The XRP builds its map from the forward ultrasound range sensor as it drives. The default delivery point is at \((1174, 100)\) mm, near the far end of the arena.
 
-**Implement A\* search and the decision to replan in [grid_replanner.py](grid_replanner.py).** In `update_route`, determine whether the XRP can continue to its current waypoint. In `heuristic`, return the estimated number of grid steps remaining to the goal. In `expand_one`, select the next cell, compare paths through its neighbors, and recover the path when the search reaches the goal. The supplied loop calls `expand_one` until the search finishes. Your Challenge 3 controller follows the waypoints derived from that path.
+In [grid_replanner.py](grid_replanner.py), implement `update_route` to decide when to replan, `heuristic` to estimate the remaining cost in grid steps, and `expand_one` to perform one A\* search step. Your `navigation_controller.py` follows the waypoints derived from the resulting grid path.
 
 1. Copy your completed `sensor_processor.py`, `differential_drive.py`, `localization.py` and `navigation_controller.py` from Challenge 3.
 2. Copy your `update_occupancy` function from *Exercise · Reactive Driving and Mapping* into [occupancy_update.py](occupancy_update.py). Keep the value of `CLEAR_PASSES` specified here.
@@ -16,14 +16,14 @@
 
 | File | Role in the project |
 | --- | --- |
-| [grid_replanner.py](grid_replanner.py) | **Implement** `update_route`, `heuristic` and `expand_one`. The supplied methods in this class choose grid connections and call your expansion method. |
-| [sensor_processor.py](sensor_processor.py), [localization.py](localization.py) | **Transfer** from Challenge 3. Compute wheel measurements and estimate pose from wheel travel and camera-based GPS. |
-| [navigation_controller.py](navigation_controller.py), [differential_drive.py](differential_drive.py) | **Transfer** from Challenge 3. Steer toward the active waypoint and convert the motion command into left and right wheel speeds. |
-| [occupancy_update.py](occupancy_update.py) | **Transfer** your function from Reactive Driving and Mapping. It updates cell states and scan counts. |
+| [grid_replanner.py](grid_replanner.py) | **Implement** `update_route`, `heuristic` and `expand_one`. The supplied search loop calls `expand_one` until it finds the goal or exhausts the open set. |
+| [sensor_processor.py](sensor_processor.py), [localization.py](localization.py) | **Copy** from Challenge 3. Compute wheel measurements and estimate pose from wheel travel and camera-based GPS. |
+| [navigation_controller.py](navigation_controller.py), [differential_drive.py](differential_drive.py) | **Copy** from Challenge 3. Steer toward the active waypoint and convert the motion command into left and right wheel speeds. |
+| [occupancy_update.py](occupancy_update.py) | **Copy** your function from Reactive Driving and Mapping. It updates cell states and scan counts. |
 | [settings.py](settings.py) | **Configure** physical calibration here. This file also sets the destination, drive speeds and mapping range. |
 | [main.py](main.py), [waypoint_follower.py](waypoint_follower.py) | **Supplied.** The control loop requests a route check. The follower passes waypoints to the controller and varies the steering to scan while driving. |
 | [occupancy_map.py](occupancy_map.py), [measured_map.py](measured_map.py) | **Supplied.** The grid stores cell states. The mapper identifies the cells along the beam and calls your occupancy update. |
-| [clearance_map.py](clearance_map.py), [open_set.py](open_set.py) | **Supplied.** The clearance map checks grid steps and waypoint legs and converts a cell path to waypoints. The open set orders cells by A\* priority. |
+| [clearance_map.py](clearance_map.py), [open_set.py](open_set.py) | **Supplied.** The clearance map checks grid steps and waypoint legs and converts a cell path to waypoints. The open set (frontier set) holds cells awaiting expansion in A\*. |
 | [robot_setup.py](robot_setup.py), [supplied_settings.py](supplied_settings.py), [world.json](world.json) | **Supplied.** Setup connects the course modules and library wheel-speed controller, checks the map update and search before driving, and applies target settings. The world file defines the arena and starting pose. |
 | [occupancy_display.py](occupancy_display.py) | **Supplied.** Sends the measured map and issued route to Monitor. In Virtual XRP it also records the search for replay. |
 
@@ -58,7 +58,7 @@ If the replanner cannot find a route and the XRP lacks room to turn, it can back
 
 Treat the planning grid as a graph. Each cell center is a vertex. Two side-adjacent centers are connected by an edge if the chassis has clearance along the step between them. Each edge costs one. Given the entry and goal cells and the occupied cells at the start of this search, A\* finds a path with the fewest legal steps, or determines that the goal is unreachable from this entry.
 
-The **open set** contains the cells discovered so far that are awaiting expansion. To select which cell to expand, A\* uses two quantities. For cell `c`, \(g(c)\) is the smallest cost found so far from the entry to that cell. The heuristic \(h(c)\) estimates the remaining cost to the goal. If \((j,k)\) and \((j_G,k_G)\) are the column and row of the cell and goal, respectively, then
+The **open set (frontier set)** contains the cells that A\* has discovered but has yet to expand. To select which cell to expand, A\* uses two quantities. For cell `c`, \(g(c)\) is the smallest cost found so far from the entry to that cell. The heuristic \(h(c)\) estimates the remaining cost to the goal. If \((j,k)\) and \((j_G,k_G)\) are the column and row of the cell and goal, respectively, then
 
 \[
 h(c)=|j-j_G|+|k-k_G|,\qquad f(c)=g(c)+h(c).

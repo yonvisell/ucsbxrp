@@ -15,16 +15,16 @@
       "sha256": "8292dc6f68954e1bf1e14b4afc06256d2c17c532ba0c0791897ce3c06f6049a9"
     },
     {
-      "path": "assets/AppNavigation-BUNGe2lq.js",
-      "url": "/ucsbxrp/assets/AppNavigation-BUNGe2lq.js",
+      "path": "assets/AppNavigation-BUGpmnK8.js",
+      "url": "/ucsbxrp/assets/AppNavigation-BUGpmnK8.js",
       "bytes": 2095,
-      "sha256": "be0901953b356179c31d047bcd00d812ed95a4774b96d2671e0cb8ed39f28dff"
+      "sha256": "ab5bf74e8d24ec95762cdff460eccf2a29e5df7ee73ad36d7d861779b8212e94"
     },
     {
-      "path": "assets/AppUpdateButton-P471uLz_.js",
-      "url": "/ucsbxrp/assets/AppUpdateButton-P471uLz_.js",
+      "path": "assets/AppUpdateButton-BJ8BuCYx.js",
+      "url": "/ucsbxrp/assets/AppUpdateButton-BJ8BuCYx.js",
       "bytes": 217172,
-      "sha256": "5f2b7af9ea2db8cceac0b92d727abfb245650bbe54099340addfe80ca84ec9f8"
+      "sha256": "787aab1adf0cad6884f40fafcd610a513c094c1e93a388fa06cf0f832966c837"
     },
     {
       "path": "assets/CopyCode-BNePCw4g.js",
@@ -33,16 +33,16 @@
       "sha256": "c9b08886e84692fc151877eabbd245a83022745180e4d7cb94032deea68fe8c8"
     },
     {
-      "path": "assets/CourseHeader-D4x3vvZJ.js",
-      "url": "/ucsbxrp/assets/CourseHeader-D4x3vvZJ.js",
+      "path": "assets/CourseHeader-Cr7T1aGm.js",
+      "url": "/ucsbxrp/assets/CourseHeader-Cr7T1aGm.js",
       "bytes": 704,
-      "sha256": "41c77f16c811beb52704910945c3be5878a0360d0a7ac0d23b4973ad72d0216b"
+      "sha256": "e0bddcdb61074c35de9e1162afbc773e36dfbfa9db281ba49316987d71fc6dd5"
     },
     {
-      "path": "assets/InstructorAccessGate-4K8KoqbI.js",
-      "url": "/ucsbxrp/assets/InstructorAccessGate-4K8KoqbI.js",
+      "path": "assets/InstructorAccessGate-DAOUNAys.js",
+      "url": "/ucsbxrp/assets/InstructorAccessGate-DAOUNAys.js",
       "bytes": 916,
-      "sha256": "d9fb85ba3bedfba2cf3b7ac3e23abefd2567c5cddb3896fed288d032b235f376"
+      "sha256": "542f3c5f42e53e96930f5f501d75037c9e0473e115f87b8bbfbacca4951785e2"
     },
     {
       "path": "assets/KaTeX_AMS-Regular-BQhdFMY1.woff2",
@@ -411,10 +411,10 @@
       "sha256": "f50e47f26642827d0911210eb6aa637e6006536dad104db89d90a060eb7bcdd5"
     },
     {
-      "path": "assets/WorkspaceTargetNotice-BOX7H4Q6.js",
-      "url": "/ucsbxrp/assets/WorkspaceTargetNotice-BOX7H4Q6.js",
+      "path": "assets/WorkspaceTargetNotice-x6x5-eG5.js",
+      "url": "/ucsbxrp/assets/WorkspaceTargetNotice-x6x5-eG5.js",
       "bytes": 12934,
-      "sha256": "6131de5cfb013f6ace3033e1fd16a8266b8bb10b543088c8b2ee8d0f862dfbd3"
+      "sha256": "1da7e886c836b7b8e4d7c86abf7f033b5396cb66740f60ecd07059ab3a16e9ce"
     },
     {
       "path": "assets/__vite-browser-external-Cn0MOYvd.js",
@@ -441,10 +441,10 @@
       "sha256": "f77acab6f7592a54f446921de77a39876e3e1ff3697b8b971d2b39f747d40450"
     },
     {
-      "path": "assets/author-ByialpW9.js",
-      "url": "/ucsbxrp/assets/author-ByialpW9.js",
+      "path": "assets/author-szWcs1-4.js",
+      "url": "/ucsbxrp/assets/author-szWcs1-4.js",
       "bytes": 68630,
-      "sha256": "38ba06ef7a560b36f86165734b7a936fba11838ba55543caed9ab1fcebd229b9"
+      "sha256": "b5c30368516570c762823289862893cc6453af7f7debf7bf87751a658ba57275"
     },
     {
       "path": "assets/challenge_1-DT7Wo1dV.mpy",
@@ -465,16 +465,16 @@
       "sha256": "cc2472e239e17062e7760af87f8f5997720cc0d94aa014a615c418baaf6333a8"
     },
     {
+      "path": "assets/commission-54M016Dw.js",
+      "url": "/ucsbxrp/assets/commission-54M016Dw.js",
+      "bytes": 123336,
+      "sha256": "a50c2fe2a56578d6437215e4e9496dbb5efd57841d986560764697988842bda4"
+    },
+    {
       "path": "assets/commission-Bd-y_COM.css",
       "url": "/ucsbxrp/assets/commission-Bd-y_COM.css",
       "bytes": 10477,
       "sha256": "a0706a07a1a708e7394b955a47f9a197540594f0e708c5913dcd494618d43f76"
-    },
-    {
-      "path": "assets/commission-k29RsyOU.js",
-      "url": "/ucsbxrp/assets/commission-k29RsyOU.js",
-      "bytes": 123336,
-      "sha256": "6a56119334280c0f61714330335929f9a0792fb55bc4951b2581815b2cdb2979"
     },
     {
       "path": "assets/editor-BJ215w34.css",
@@ -507,16 +507,16 @@
       "sha256": "18096efc056162b9dbb1d1e5a719ea94b901b08001fde6652f7148f99bcf1ea7"
     },
     {
-      "path": "assets/guide-EImOjFFd.js",
-      "url": "/ucsbxrp/assets/guide-EImOjFFd.js",
+      "path": "assets/guide-D6jkP7d6.js",
+      "url": "/ucsbxrp/assets/guide-D6jkP7d6.js",
       "bytes": 110384,
-      "sha256": "b4ce0b72339fd00a90d129c41d0f8bc42ffe3f3c8bdf9bea8cfb837c13badca6"
+      "sha256": "c6ebe92825dfa6e0ad35c0ce3062d35a190263451bc9b68812d5cc3b78ef7ac5"
     },
     {
-      "path": "assets/home-Bi0u6llO.js",
-      "url": "/ucsbxrp/assets/home-Bi0u6llO.js",
+      "path": "assets/home-D8HuQl_1.js",
+      "url": "/ucsbxrp/assets/home-D8HuQl_1.js",
       "bytes": 3851,
-      "sha256": "bcc95ac6cbb6d615f2c2a3d8c15a927a84f1e2d30010764c027236d6bf17f1bb"
+      "sha256": "afee6b05cfca412a18518a6342e76f086162a1086404eb39773d99b89e2a60eb"
     },
     {
       "path": "assets/ide-C1WdJ_My.css",
@@ -525,16 +525,16 @@
       "sha256": "51a4e0a3317a62aafb2880f1cbf0a697e4b081d8712fc77c46c420eedb1d95e1"
     },
     {
-      "path": "assets/ide-CRYOqf3K.js",
-      "url": "/ucsbxrp/assets/ide-CRYOqf3K.js",
-      "bytes": 1112798,
-      "sha256": "9321ecee4ca763295e69913c656f033755c5c5669c5e8e183956d6bc7f6322b3"
+      "path": "assets/ide-DtlPW_Xz.js",
+      "url": "/ucsbxrp/assets/ide-DtlPW_Xz.js",
+      "bytes": 1112897,
+      "sha256": "78009caeb382d5e58be746837372d1e349167e4dadad37e919c04962a00c0ce9"
     },
     {
-      "path": "assets/instructor-CByM9phj.js",
-      "url": "/ucsbxrp/assets/instructor-CByM9phj.js",
+      "path": "assets/instructor-Bcc1RPlY.js",
+      "url": "/ucsbxrp/assets/instructor-Bcc1RPlY.js",
       "bytes": 18937,
-      "sha256": "5964794bb1263f30f09924e189436813eecfe4f1a5064c1828ad5c3c39e1e976"
+      "sha256": "1ee69da71094a14277fb62936efe8e6b78a8803f701816922cfb49749ba9fd7f"
     },
     {
       "path": "assets/instructor-CcUp8jeQ.css",
@@ -555,10 +555,10 @@
       "sha256": "a5cbfec8d657a9e5d7e1265fa3055f77c4f79bcac0eb6c8973a8bd477546bcb1"
     },
     {
-      "path": "assets/jsonMode-DtCI5tI6.js",
-      "url": "/ucsbxrp/assets/jsonMode-DtCI5tI6.js",
+      "path": "assets/jsonMode-cIYuwV7v.js",
+      "url": "/ucsbxrp/assets/jsonMode-cIYuwV7v.js",
       "bytes": 447120,
-      "sha256": "5c62a448a88a7466de0f114b7bae2cc7a308e28675a176e3e51ff96bc059048a"
+      "sha256": "2d066f206d3743fb3858c8a44c3de4f37eea1d74e26267ed3df09425fe1f74ac"
     },
     {
       "path": "assets/jsx-runtime-DE3RlOCf.js",
@@ -567,10 +567,10 @@
       "sha256": "f0bb0d14d7699757f1db9a87800869356dfb245599d8fa0f1031822a0e2e3853"
     },
     {
-      "path": "assets/line-circuit-progress-DW_TcbEd.js",
-      "url": "/ucsbxrp/assets/line-circuit-progress-DW_TcbEd.js",
+      "path": "assets/line-circuit-progress-DyLdqXyv.js",
+      "url": "/ucsbxrp/assets/line-circuit-progress-DyLdqXyv.js",
       "bytes": 4732,
-      "sha256": "343cb4435011f11eac02c8b722d7a0e1a6a123894af67e41e11c79ac71b6b2fd"
+      "sha256": "01305e8d9219caf60073cd6de0856777c56462ef41ab1082fb9496093b6aad3b"
     },
     {
       "path": "assets/markdown-Cimd5fb3.js",
@@ -597,34 +597,28 @@
       "sha256": "e4e971623579930407f1b513f97789dc9deebdb7df55f48cfad62a5e4adbbd69"
     },
     {
+      "path": "assets/monitor-C7g3kSzW.js",
+      "url": "/ucsbxrp/assets/monitor-C7g3kSzW.js",
+      "bytes": 1342694,
+      "sha256": "6be89f30c10379028f7a9562136049e04ccffc92523252ad5d87c6b93adde9b2"
+    },
+    {
       "path": "assets/monitor-CBenTjYd.css",
       "url": "/ucsbxrp/assets/monitor-CBenTjYd.css",
       "bytes": 26582,
       "sha256": "0fc274f7bc3bdf15da2e5628b0d2ffa41c6ce8c19936465f40f3f04c3543d536"
     },
     {
-      "path": "assets/monitor-Sb_0OTsS.js",
-      "url": "/ucsbxrp/assets/monitor-Sb_0OTsS.js",
-      "bytes": 1342694,
-      "sha256": "94452e47ffccbaec9ebea84cec7196a1657a2b6c977ffd1eb924fc5ab6d382c7"
-    },
-    {
-      "path": "assets/monitor-export-BZ2dD4Eo.js",
-      "url": "/ucsbxrp/assets/monitor-export-BZ2dD4Eo.js",
+      "path": "assets/monitor-export-DJ4Q2ntr.js",
+      "url": "/ucsbxrp/assets/monitor-export-DJ4Q2ntr.js",
       "bytes": 10803,
-      "sha256": "ad6c4ba06bebea0ac31c9098253f5c04d585fedcc62fc2797d23d1ddce8ab199"
+      "sha256": "d39e7e0230201be530b9ab2a5e4d6aee7a5ef0ae292e317e03e8a63bbe4f2eb8"
     },
     {
-      "path": "assets/motion-summary-BYaISNlb.js",
-      "url": "/ucsbxrp/assets/motion-summary-BYaISNlb.js",
+      "path": "assets/motion-summary-DaMyAsFM.js",
+      "url": "/ucsbxrp/assets/motion-summary-DaMyAsFM.js",
       "bytes": 32317,
-      "sha256": "0470dc29455b13de1a010d6ddf0199b348733d6737c8cb0e496c26b56943f153"
-    },
-    {
-      "path": "assets/overview-B4mXlqfq.js",
-      "url": "/ucsbxrp/assets/overview-B4mXlqfq.js",
-      "bytes": 20547,
-      "sha256": "09fccad5727a7db380241092bf252011d24729e8aca52402aef3b3d3d9229e13"
+      "sha256": "80b096105c4d2153779565e72094d5f3cb5eee2a20fa6263665be28e8d9dcf49"
     },
     {
       "path": "assets/overview-BNSNaZwB.css",
@@ -633,10 +627,16 @@
       "sha256": "33ae6b0e92c375b88512569a2d742b9af5205c57ccda5850603f246c559162c1"
     },
     {
-      "path": "assets/physical-target.shared-worker-mdOS8LS9.js",
-      "url": "/ucsbxrp/assets/physical-target.shared-worker-mdOS8LS9.js",
+      "path": "assets/overview-DlonsAvM.js",
+      "url": "/ucsbxrp/assets/overview-DlonsAvM.js",
+      "bytes": 20547,
+      "sha256": "035b627086389f55779ba98f4a9a42443396e5e3bffb44855a4b7df5c4924261"
+    },
+    {
+      "path": "assets/physical-target.shared-worker-BMluCTNA.js",
+      "url": "/ucsbxrp/assets/physical-target.shared-worker-BMluCTNA.js",
       "bytes": 135989,
-      "sha256": "a092c1e76d0fa1b4a359a77442a01023bc770849a03ba75fc2b7ef5d931249dc"
+      "sha256": "98afbb76ea1ea2270cd401ec8cc48235699aab2616aa2acc03b74457caf117e2"
     },
     {
       "path": "assets/preload-helper-CjWZr7BR.js",
@@ -645,10 +645,10 @@
       "sha256": "f7832cc5b5fc0e9d459181beaa4cc63dd24c520c1cf588b8862abaf221d2008f"
     },
     {
-      "path": "assets/project-files-CNbN-bta.js",
-      "url": "/ucsbxrp/assets/project-files-CNbN-bta.js",
+      "path": "assets/project-files-DAOtJXLR.js",
+      "url": "/ucsbxrp/assets/project-files-DAOtJXLR.js",
       "bytes": 34695,
-      "sha256": "ca988d1fe403cd0bc54295ac4c3f722b20773c5551ed2509aca8c6593dd22466"
+      "sha256": "6ef7b2aca1382da1fc9267f7afc9fcf6b2ae3fcc679b5b65bb71b37d47b39422"
     },
     {
       "path": "assets/project-native-write-C9mdtMRZ.js",
@@ -657,10 +657,10 @@
       "sha256": "f65e469c89b0441306087afa9bc36f93bc183e5a25d1c934b2bdb310edc1b3a6"
     },
     {
-      "path": "assets/project-readme-DzkgOle7.js",
-      "url": "/ucsbxrp/assets/project-readme-DzkgOle7.js",
-      "bytes": 266726,
-      "sha256": "ac37839447165dfa42d81d20a9edd98aa359d48897458e58838de1d3f6e0c042"
+      "path": "assets/project-readme-D5vgk5WI.js",
+      "url": "/ucsbxrp/assets/project-readme-D5vgk5WI.js",
+      "bytes": 266824,
+      "sha256": "c0ae0fa8737fc1e9d28d41a9f77a82a5c59c150835ccaaf35f5553098e036598"
     },
     {
       "path": "assets/project-readme-jaFBazmJ.css",
@@ -669,16 +669,16 @@
       "sha256": "86e5dcc2fd6d59fbc1162b4e2d12a9db8b70017056642980acd6ade015485671"
     },
     {
+      "path": "assets/project-session-C_to8XWf.js",
+      "url": "/ucsbxrp/assets/project-session-C_to8XWf.js",
+      "bytes": 38792,
+      "sha256": "87456bf90d5242143c91034f639b85d175758c2d1efc2a65ef60f766694f6da6"
+    },
+    {
       "path": "assets/project-session-DLFySdPs.css",
       "url": "/ucsbxrp/assets/project-session-DLFySdPs.css",
       "bytes": 510,
       "sha256": "ac2e4febe12a2d0f93c0e2b1c93e99cce4c3292600af20f04bb867135c1734d0"
-    },
-    {
-      "path": "assets/project-session-x3JbuEhl.js",
-      "url": "/ucsbxrp/assets/project-session-x3JbuEhl.js",
-      "bytes": 38792,
-      "sha256": "91b08d06f7113178174d1a6fb7eb4902386caf1263083c5a42b825141682cbbe"
     },
     {
       "path": "assets/python-BUGyj2gh.js",
@@ -687,22 +687,16 @@
       "sha256": "35231d8c434f97f87228cbcb8285b0d11f83ea2640e1bd44221cb1dca0b9d6e5"
     },
     {
+      "path": "assets/reference-BDM2d84D.js",
+      "url": "/ucsbxrp/assets/reference-BDM2d84D.js",
+      "bytes": 12626,
+      "sha256": "e7b007286da0df6f8bf02b23b0b691946e2333ff26e87113340a9421c1ec47a3"
+    },
+    {
       "path": "assets/reference-DQD2f7v5.css",
       "url": "/ucsbxrp/assets/reference-DQD2f7v5.css",
       "bytes": 8635,
       "sha256": "e1ee63175a742928541f939031e719f7d1b812be13394459c690864efb1b86dc"
-    },
-    {
-      "path": "assets/reference-Dm8CP9_9.js",
-      "url": "/ucsbxrp/assets/reference-Dm8CP9_9.js",
-      "bytes": 12626,
-      "sha256": "7982a2a36c246365e4d6487e03fcd5c0dc9d8e512254bb32841a2c5b09192647"
-    },
-    {
-      "path": "assets/release-notes-B7_rystA.js",
-      "url": "/ucsbxrp/assets/release-notes-B7_rystA.js",
-      "bytes": 17521,
-      "sha256": "1134f455860d54a74cada48975271758991df2727d44841117c00cfb9a1a3e78"
     },
     {
       "path": "assets/release-notes-BpWs76xP.css",
@@ -711,10 +705,16 @@
       "sha256": "0ebbe581726af7bae73eae267bf440d3318a47987a4bd88845a79019dffaf86e"
     },
     {
-      "path": "assets/release-notes-Bt4DACoc.js",
-      "url": "/ucsbxrp/assets/release-notes-Bt4DACoc.js",
+      "path": "assets/release-notes-CrvXR7MP.js",
+      "url": "/ucsbxrp/assets/release-notes-CrvXR7MP.js",
       "bytes": 1490,
-      "sha256": "208ab4a22c84cd76a3e206819d250371c303f29b75af6645da5c550fe2f96869"
+      "sha256": "08fe11ce266c471ba7c36f65cbc84b4dfffec8270c61266175a6162e405e859c"
+    },
+    {
+      "path": "assets/release-notes-DwvTjxZD.js",
+      "url": "/ucsbxrp/assets/release-notes-DwvTjxZD.js",
+      "bytes": 17948,
+      "sha256": "2938c46c194eea37f454ffa114ba3278116e52a678ebbf1daf2be88410617d2d"
     },
     {
       "path": "assets/rolldown-runtime-CbXtAM7H.js",
@@ -729,46 +729,46 @@
       "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021"
     },
     {
-      "path": "assets/run-export-BZ-D-Qkg.js",
-      "url": "/ucsbxrp/assets/run-export-BZ-D-Qkg.js",
+      "path": "assets/run-export-C2Mm5bHa.js",
+      "url": "/ucsbxrp/assets/run-export-C2Mm5bHa.js",
       "bytes": 8786,
-      "sha256": "d0f27d3b581369b1e8f987d187a0b8e69b801650d1730eb7902b9e9fb2459c62"
+      "sha256": "531f862bc58b5608856f30e68663b5aa761d7e368bdfbb52b5418350cbcac7a9"
     },
     {
-      "path": "assets/run-project-snapshot-CuOVW5hg.js",
-      "url": "/ucsbxrp/assets/run-project-snapshot-CuOVW5hg.js",
+      "path": "assets/run-project-snapshot-BdqiRm3i.js",
+      "url": "/ucsbxrp/assets/run-project-snapshot-BdqiRm3i.js",
       "bytes": 65225,
-      "sha256": "c932836a5b04d8ac16923b7dcb73973d09d2870377891205ec6b73ca348c1e93"
+      "sha256": "a5f36739837c2a41e9a10d94a0cee62c1a376ebce813527f04a454c69943eb6d"
     },
     {
-      "path": "assets/shared-challenge-package-Dw-lBxRO.js",
-      "url": "/ucsbxrp/assets/shared-challenge-package-Dw-lBxRO.js",
+      "path": "assets/shared-challenge-package-BtwVBlXL.js",
+      "url": "/ucsbxrp/assets/shared-challenge-package-BtwVBlXL.js",
       "bytes": 3110,
-      "sha256": "c0a1ff44c2e10dad7e1b8fea7286bd1f36d3776b9ef040d957f80708f08fd774"
+      "sha256": "a5172cbb177db8bc9e7e292a04026357fa8208bd3a0ce00fcb7484ae24b405c7"
     },
     {
-      "path": "assets/src-DYy464wj.js",
-      "url": "/ucsbxrp/assets/src-DYy464wj.js",
-      "bytes": 896053,
-      "sha256": "86bd8ccdd5f3de9edd844a3b12708f3c0563f46b381f82eb1cf167ad0ed73232"
+      "path": "assets/src-KZ-LtahL.js",
+      "url": "/ucsbxrp/assets/src-KZ-LtahL.js",
+      "bytes": 895851,
+      "sha256": "97d77bc910a5b943578fe6a642e3b7f953376bfd99a8db9e5da2967a8a18cf79"
     },
     {
-      "path": "assets/theme-B02d_0LL.js",
-      "url": "/ucsbxrp/assets/theme-B02d_0LL.js",
+      "path": "assets/theme-C26KyirR.css",
+      "url": "/ucsbxrp/assets/theme-C26KyirR.css",
+      "bytes": 21826,
+      "sha256": "43b366c93bca4959f54896a6ca9586ba6237864a59763180fd0c357f884681ac"
+    },
+    {
+      "path": "assets/theme-DWS_AiW_.js",
+      "url": "/ucsbxrp/assets/theme-DWS_AiW_.js",
       "bytes": 670,
       "sha256": "418c206484b89b68ef5f067277831e583fc9193a62aadf4de269acaaeb12a85f"
     },
     {
-      "path": "assets/theme-B1VzqDhm.css",
-      "url": "/ucsbxrp/assets/theme-B1VzqDhm.css",
-      "bytes": 21716,
-      "sha256": "761ddd560b0b0cbf9ae378208f2cf43bdd1ac90b350e586c9ecc6d905aad8bf7"
-    },
-    {
-      "path": "assets/use-project-file-policy-BpmzaTQL.js",
-      "url": "/ucsbxrp/assets/use-project-file-policy-BpmzaTQL.js",
+      "path": "assets/use-project-file-policy-Bly53_ev.js",
+      "url": "/ucsbxrp/assets/use-project-file-policy-Bly53_ev.js",
       "bytes": 317,
-      "sha256": "57b15c56c20a7e529f26c9554b437a8239774a28601790d76819631ef903a36c"
+      "sha256": "59a8b682650554ed85f07fa4e94a6b076c24f57f627da0f874e6f15577887eba"
     },
     {
       "path": "assets/use-workspace-location-EB0mcgIR.js",
@@ -777,10 +777,10 @@
       "sha256": "5d124dd5726a7130b06487e8c3241734b381d6822af672ecc856f5969b084ad1"
     },
     {
-      "path": "assets/useAppUpdateReadingPosition-CYuPucVN.js",
-      "url": "/ucsbxrp/assets/useAppUpdateReadingPosition-CYuPucVN.js",
+      "path": "assets/useAppUpdateReadingPosition-BvhMLbzp.js",
+      "url": "/ucsbxrp/assets/useAppUpdateReadingPosition-BvhMLbzp.js",
       "bytes": 836,
-      "sha256": "f9f20ba04f4dd94d0a4052b76a1c67e7c658e2d2fea5ca8b8caec9d0474e3283"
+      "sha256": "92c49f1a79aec0863638d3d12cd12e39478dc720f6edf7cf77b9c5f280fa9415"
     },
     {
       "path": "assets/useHashTarget-41-70X4C.js",
@@ -795,10 +795,10 @@
       "sha256": "0ce99a0f7bda605a23a02ed9966fc9320b6be93c408376f8bddb16b004c5bda3"
     },
     {
-      "path": "assets/walkthrough-tools-BSOf5tPc.js",
-      "url": "/ucsbxrp/assets/walkthrough-tools-BSOf5tPc.js",
+      "path": "assets/walkthrough-tools-C8ZcMrcc.js",
+      "url": "/ucsbxrp/assets/walkthrough-tools-C8ZcMrcc.js",
       "bytes": 2259,
-      "sha256": "459f87c2e9fb4de4b9ad398511f15f9ce9b471963419299b5c37057d1aded27b"
+      "sha256": "7c42d70545e01e26f67e6d4fd4e77efb058dae160ee779e117b2745826fad6ac"
     },
     {
       "path": "assets/workspace-7kO5vwnh.css",
@@ -807,16 +807,16 @@
       "sha256": "9df335f1b8c4c83657912166b6e9411fffe70b5556ab8e808d99dd067271423e"
     },
     {
-      "path": "assets/workspace-ConzXvQh.js",
-      "url": "/ucsbxrp/assets/workspace-ConzXvQh.js",
+      "path": "assets/workspace-B6ii010A.js",
+      "url": "/ucsbxrp/assets/workspace-B6ii010A.js",
       "bytes": 10257,
-      "sha256": "0ff4e50f9cfaa00a9eda3fea118be7d289affd847f43189cec41eaba92edf237"
+      "sha256": "61738661d6e1666df52b7032242c974af7c93f69730dca9d623ee8f3fc18a480"
     },
     {
-      "path": "assets/workspace-target-preference-C1uMcfCC.js",
-      "url": "/ucsbxrp/assets/workspace-target-preference-C1uMcfCC.js",
+      "path": "assets/workspace-target-preference-CLnQUKkK.js",
+      "url": "/ucsbxrp/assets/workspace-target-preference-CLnQUKkK.js",
       "bytes": 12225,
-      "sha256": "61df300ea56e00b4d57646de3efd5c48f165177e5030b7c83b0e95e54ba31c9a"
+      "sha256": "62624e4101971c490e3477aae1e880f2e61e1baba121677e7fd13737942ce678"
     },
     {
       "path": "assets/workspace-visibility-uzPnKvlu.js",
@@ -828,7 +828,7 @@
       "path": "author/index.html",
       "url": "/ucsbxrp/author/index.html",
       "bytes": 1947,
-      "sha256": "cdd427f37b1bf5fe77f8133c4cd8c7a08633eae7bc19da68b6ea61f41e928319"
+      "sha256": "c219ec7d74730321c105cb3b3175cafb3672bfa1ce090a2af0d19404be5430ac"
     },
     {
       "path": "class-wifi.json",
@@ -840,643 +840,643 @@
       "path": "commission/index.html",
       "url": "/ucsbxrp/commission/index.html",
       "bytes": 1853,
-      "sha256": "f45f42beaf3bdb5eff9c29f529ca57a39b75947411318677d0e718e5d080074e"
+      "sha256": "686d79ace7e7d52069bc1ed722ec9f56eb19e71ab729a025255030760045405f"
     },
     {
-      "path": "course/commissioning/releases/117/files/bootstrap/course_boot.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/bootstrap/course_boot.py",
+      "path": "course/commissioning/releases/118/files/bootstrap/course_boot.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/bootstrap/course_boot.py",
       "bytes": 13526,
       "sha256": "b36f74b5e3415cb77cdc75154199bc6ed9e1078141e21fbb7a39c445f7fa7f63"
     },
     {
-      "path": "course/commissioning/releases/117/files/bootstrap/main.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/bootstrap/main.py",
+      "path": "course/commissioning/releases/118/files/bootstrap/main.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/bootstrap/main.py",
       "bytes": 117,
       "sha256": "1b0adafa6e30b77ced3c05e460932c0c8feb049a8b1cf34ffb348dbe16fe77ca"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/__init__.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/__init__.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/__init__.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/__init__.py",
       "bytes": 467,
       "sha256": "04f4afd232c61c928d56372f848ae17707952e9df0f10cbec7d93708eebaeb0d"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/board.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/board.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/board.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/board.py",
       "bytes": 5344,
       "sha256": "c269c43a1db278d74bb2823834124bc46911dcb8760cb828d3dce97042bba764"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/buzzer.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/buzzer.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/buzzer.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/buzzer.py",
       "bytes": 14042,
       "sha256": "1cc64469e53497ecca9743fb88801f3cf91bca4d6c8e5b79969d92d460ad9752"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/controller.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/controller.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/controller.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/controller.py",
       "bytes": 908,
       "sha256": "aa35927f51c6f55d8f401d4265e79a5b0703eb48e60a1785290dfe289970deab"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/dashboard.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/dashboard.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/dashboard.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/dashboard.py",
       "bytes": 9033,
       "sha256": "af9155e8e835f585fdb116f415c8d1ed8d9be01ea2d9147efaafcac9a68f453a"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/defaults.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/defaults.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/defaults.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/defaults.py",
       "bytes": 1431,
       "sha256": "e00ecdb50a9a6f41a6785b1a4a11709ebe8042d8f0635e6bad7b5cd12a5edb3e"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/differential_drive.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/differential_drive.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/differential_drive.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/differential_drive.py",
       "bytes": 16051,
       "sha256": "09727192d13572d2cb43b3b520219837109fa4717f0e0e3bb3ae76de024f9f61"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/encoded_motor.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/encoded_motor.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/encoded_motor.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/encoded_motor.py",
       "bytes": 7449,
       "sha256": "edc914e1a055ef2fa07b78a49c99ab5ca12a4c7933b8597219d3caed42e1e805"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/encoder.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/encoder.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/encoder.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/encoder.py",
       "bytes": 6301,
       "sha256": "db61a4fb54874c665c5f1ee610eca13eb1d22826b09ee8a8f5e776416012c4e6"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/gamepad.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/gamepad.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/gamepad.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/gamepad.py",
       "bytes": 5299,
       "sha256": "f490c5ea8c769096c393c3a35f62f149af2722ce017931df0257625aebc89172"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/imu.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/imu.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/imu.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/imu.py",
       "bytes": 20436,
       "sha256": "edfdbdaec5e4acc91188218789815c131158f3c073302369929b84eb9645445f"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/imu_defs.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/imu_defs.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/imu_defs.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/imu_defs.py",
       "bytes": 2025,
       "sha256": "3c92d316e91b274ffc6ca2d74a186c01bcc0b9d9f1ecf9888761881e16d25116"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/motor.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/motor.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/motor.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/motor.py",
       "bytes": 3308,
       "sha256": "68f92f3f45e7d694df395f46356a0eceedeb3cdc4a8d20c63cadc36f1ef6685b"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/motor_group.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/motor_group.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/motor_group.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/motor_group.py",
       "bytes": 3059,
       "sha256": "63c0c7ca188bfc94ac28a12a83cb59c0447f8cdae9fecc1c9198e56ef47571ed"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/pid.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/pid.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/pid.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/pid.py",
       "bytes": 4363,
       "sha256": "03fae5a6a73cf9672457bd67db98cae44b9798e59da9dd9c37adde51a0346680"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/puppet.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/puppet.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/puppet.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/puppet.py",
       "bytes": 32725,
       "sha256": "e96f858a078a22f9db630ae430cdd0b50a113b82f74bbc03908b5120f6480b79"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/rangefinder.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/rangefinder.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/rangefinder.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/rangefinder.py",
       "bytes": 3798,
       "sha256": "d8c62a6f3754d2b734220a3f5816e6f516bd67f3f9187d5b57e2c06bbb92e907"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/reflectance.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/reflectance.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/reflectance.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/reflectance.py",
       "bytes": 2735,
       "sha256": "371e26316ee84b9477ee04d742960a6d60dac260d8ca85e1c2de44e1d8805880"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/resetbot.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/resetbot.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/resetbot.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/resetbot.py",
       "bytes": 2634,
       "sha256": "ca13fd1d8324fdcb75bc33d8847e5547df284f0073e6373bdee2eed21a945d37"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/servo.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/servo.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/servo.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/servo.py",
       "bytes": 2437,
       "sha256": "d0fb33c76dee9a55256e426184fb1270c419e6237f8a6a8d937223931d870015"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/timeout.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/timeout.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/timeout.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/timeout.py",
       "bytes": 651,
       "sha256": "916cb93f16944288efba9ad2df7489137bae2162d2bc33d2b002633c725f294b"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/XRPLib/webserver.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/XRPLib/webserver.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/XRPLib/webserver.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/XRPLib/webserver.py",
       "bytes": 12213,
       "sha256": "9b574dccbd7eaee7134eb6c9714dbbd67e4590c863d700a3b42c721a9913a3fa"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/phew/__init__.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/phew/__init__.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/phew/__init__.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/phew/__init__.py",
       "bytes": 2092,
       "sha256": "40b53231c3853ae89271bfc42b23728146cba5c7cd4089ab6c9712462ef4846f"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/phew/dns.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/phew/dns.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/phew/dns.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/phew/dns.py",
       "bytes": 1357,
       "sha256": "a1b66fda0057a5ee586024b793a1a1203b71996f62815d89f086361995b0efd4"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/phew/logging.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/phew/logging.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/phew/logging.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/phew/logging.py",
       "bytes": 3065,
       "sha256": "3f91106bb64bd14893804eb5df038613cc5d1e0873181a71557e22df5d2c4a41"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/phew/server.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/phew/server.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/phew/server.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/phew/server.py",
       "bytes": 11505,
       "sha256": "a2c4b99d383bad880d5a7583c3e5e282f3de3feeb5ddc5dc758c36b02bcc75f7"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/phew/template.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/phew/template.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/phew/template.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/phew/template.py",
       "bytes": 1974,
       "sha256": "a512940fd29f6c03fe6a4325b1c7ad0551f94f4e5d8a1120da594c93e344ba21"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/__init__.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/__init__.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/__init__.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/__init__.py",
       "bytes": 2189,
       "sha256": "b7b82b2ca9958c293a2711a77faa5c9ce8abbcaad11c83707266ac7589cf090d"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_build_config.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_build_config.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_build_config.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_build_config.py",
       "bytes": 338,
       "sha256": "0ab8398209338b74606fc62b29bb891008be3a6dd0c57dc4cbae99095e6dff97"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_hardware.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_hardware.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_hardware.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_hardware.py",
       "bytes": 3428,
       "sha256": "2ed2a8fe28bceae4c24ac1fc365b60ac6f65e33f808780265f0db25158faa869"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_range.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_range.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_range.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_range.py",
       "bytes": 2583,
       "sha256": "a76e286ed1ed3b27b5b8dc4567138e9a485c786496f22f5dc3831a3511dff9f4"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_run_control.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_run_control.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_run_control.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_run_control.py",
       "bytes": 438,
       "sha256": "cd87ed8ff14273c9765677abdb49bdc209a0fb05fca74dce348e919be07571b8"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_telemetry.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_telemetry.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_telemetry.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_telemetry.py",
       "bytes": 18902,
       "sha256": "0feb407926efd4724ff63159ad3d1b81f487e3a0fbd4ab69b7dfd06b74be164b"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_validation.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/_validation.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_validation.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/_validation.py",
       "bytes": 1736,
       "sha256": "266b1e145ba0c6d090ddb39b3458a5413adbabe0562ab8a87ef340467e8fa5dc"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/check_support.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/check_support.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/check_support.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/check_support.py",
       "bytes": 2468,
       "sha256": "e6cddcb8f69187b47b3388c50c21480e3446a567d7a6a2f61b0becb40773fcf7"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/component_checks.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/component_checks.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/component_checks.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/component_checks.py",
       "bytes": 79720,
       "sha256": "fb4f2b33677d94821665f0ce919a89b66eff090eafcb5339a42b111aeb4eb3af"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/config.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/config.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/config.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/config.py",
       "bytes": 10904,
       "sha256": "ef3c8de3ede591d272073417645ab8cd5ef39bffa4ea92f4d21e56046af8307a"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/live.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/live.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/live.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/live.py",
       "bytes": 23888,
       "sha256": "ab8622687d5ca527c2e0cfffe24e7472953cdc44d5558d9eaee9c274095fb488"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/localization.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/localization.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/localization.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/localization.py",
       "bytes": 6189,
       "sha256": "b5df09e5e2785f1b23f965abe1609a5d0de96c78ea5fae09cb9b5be733e770ab"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/maps.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/maps.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/maps.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/maps.py",
       "bytes": 10576,
       "sha256": "7a747b754809038af1fe1333daf6e480c8a945d03a84275a4f4e4c1c538a9d4f"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/mission.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/mission.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/mission.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/mission.py",
       "bytes": 9970,
       "sha256": "560e29300800df87ce12716a25aa883c1adbb6f7badedcccd264ca2d5e25c133"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/pose_sources.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/pose_sources.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/pose_sources.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/pose_sources.py",
       "bytes": 1264,
       "sha256": "28adcda07553f1a4966d001f6dc66a78f0f9b8f3c8225fda4281ea76a4e3afc6"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/records.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/records.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/records.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/records.py",
       "bytes": 14729,
       "sha256": "77d74c5304624909aceafbeceec8328d77a890a7e15a4ee960a4a7e678f328e4"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/robot.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/robot.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/robot.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/robot.py",
       "bytes": 12009,
       "sha256": "c2e1ea686453789b162c4bb6214b9dc5f430a4be9c397774ea0554e2dd05ff70"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/straight_line.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/straight_line.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/straight_line.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/straight_line.py",
       "bytes": 2658,
       "sha256": "beca7506d1009183d6c2b541d710ea0bcc7acc0a3e1807136b08c2978cbf5a74"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/straight_trial.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/straight_trial.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/straight_trial.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/straight_trial.py",
       "bytes": 4313,
       "sha256": "e58afae2c3f13b93f9ec9dfe7eff6e2283f6b26987bdadf709394ea7b026861e"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/student_api.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/student_api.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/student_api.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/student_api.py",
       "bytes": 9976,
       "sha256": "28aef0e21a9c4683b1b073b71a82790bc5b5a754417f073fec91c534a3b4f9ef"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/utils.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/utils.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/utils.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/utils.py",
       "bytes": 2970,
       "sha256": "ead18b880c5db692c720af707c2d4efdabab750a0304e51ab45e3cdf85e90949"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/world.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/world.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/world.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/world.py",
       "bytes": 6122,
       "sha256": "d7ce431198f3c7e6d9b1c65915b2750a009f65fcb08e8adf68f9c75728429f8d"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/xrpbot.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp/xrpbot.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/xrpbot.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp/xrpbot.py",
       "bytes": 13225,
       "sha256": "de1cbae79d971e031c12b54eea885cf0c142e05d78ed2101bfdfd4113dd641fc"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/__init__.mpy",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/__init__.mpy",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/__init__.mpy",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/__init__.mpy",
       "bytes": 480,
       "sha256": "66625d172601ba721aca817d80a0ab8f1c97b002b9b425d8813409b77c5e3ff5"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_1.mpy",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_1.mpy",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_1.mpy",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_1.mpy",
       "bytes": 4804,
       "sha256": "63dfd94a34a43c55a03301bec98886f3b150abf425e69150667939b7bac5f304"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_2.mpy",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_2.mpy",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_2.mpy",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_2.mpy",
       "bytes": 1618,
       "sha256": "9022e1b6900ee36bc00a0b5da8eca36716129bcd53c9f802a5e051412905a256"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_3.mpy",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_3.mpy",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_3.mpy",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_3.mpy",
       "bytes": 1649,
       "sha256": "f30fdc2eb465776e202afb0f457ecf8123ee49c004df74a949b400a92340a598"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_4.mpy",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_4.mpy",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_4.mpy",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_4.mpy",
       "bytes": 639,
       "sha256": "6498a5593c1f96741e37fb5acabdae0e6623e52da0d5495c2ff9843be3eb69eb"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_6.mpy",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_6.mpy",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_6.mpy",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_6.mpy",
       "bytes": 853,
       "sha256": "4f8d474266df637e586dbc35f11493e1bea0d2ab83d4ae7169a362480a6eaf89"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_7.mpy",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_7.mpy",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_7.mpy",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_7.mpy",
       "bytes": 1460,
       "sha256": "e1651593c3ddd1ccbc4d41e20e93dd093fcbed0281f13eb4537b2e795af5b097"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_8.mpy",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_8.mpy",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_8.mpy",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_8.mpy",
       "bytes": 1399,
       "sha256": "b8fe42140d4716526179402017446dadb54fc626725f145c12c17c8fddbb0c0f"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_9.mpy",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/challenge_9.mpy",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_9.mpy",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/challenge_9.mpy",
       "bytes": 1629,
       "sha256": "fab1493fb47453165b1e833f8ee0852398fe391ffb5ff87ee7e5af3d6a9db180"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/localization.mpy",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_reference/localization.mpy",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/localization.mpy",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_reference/localization.mpy",
       "bytes": 1180,
       "sha256": "9d55e1a695f92e383807f0d3aec746293c45e633de64c58b8c8247c67d0e78ee"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/__init__.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/__init__.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/__init__.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/__init__.py",
       "bytes": 496,
       "sha256": "fad1d674de7a281c41b29af103e147a368de40e0d5d2338232f53b9bfdbf6b5b"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/diagnostics.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/diagnostics.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/diagnostics.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/diagnostics.py",
       "bytes": 5520,
       "sha256": "f772bcf3f4d4e03c89ebd184d324a5714c6c408d4a27e4675382cb7193c33f59"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/http_admission.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/http_admission.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/http_admission.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/http_admission.py",
       "bytes": 20767,
       "sha256": "5b5f71094829e2847074aae0ed75ca1b530594a8b4c62e2ba13765baf39f2f1e"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/networking.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/networking.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/networking.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/networking.py",
       "bytes": 24233,
       "sha256": "5a850cc3bc3a6040fa72db5bba2834d3f53d631cda109d55c3aabd6bdd705d8f"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/pose_receiver.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/pose_receiver.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/pose_receiver.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/pose_receiver.py",
       "bytes": 5923,
       "sha256": "12a8825607031ace428a00c3581566aa14bdf3457a2c1800a466d63b9ce78baf"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/protocol.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/protocol.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/protocol.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/protocol.py",
       "bytes": 6228,
       "sha256": "3585afcef650bfc505380d5febeb6025464aa6551b9d2d065f5965d49d26f759"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/ram_block_copy.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/ram_block_copy.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/ram_block_copy.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/ram_block_copy.py",
       "bytes": 426,
       "sha256": "e04b0a44aba5114fb8e3d5c26325592764052fb2c9081a6b624220a8d63ea717"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/service.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/lib/ucsb_xrp_service/service.py",
+      "path": "course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/service.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/lib/ucsb_xrp_service/service.py",
       "bytes": 131118,
       "sha256": "bd98872e7412a3ac270c5f4224d8d69e70588cab97f2062087cecf01f85f67b8"
     },
     {
-      "path": "course/commissioning/releases/117/files/runtime/runtime-manifest.json",
-      "url": "/ucsbxrp/course/commissioning/releases/117/files/runtime/runtime-manifest.json",
+      "path": "course/commissioning/releases/118/files/runtime/runtime-manifest.json",
+      "url": "/ucsbxrp/course/commissioning/releases/118/files/runtime/runtime-manifest.json",
       "bytes": 8976,
-      "sha256": "be70225bd3370c6997a8e7525b85352378305e8af53b06913e4012b7dfffa4ab"
+      "sha256": "4d4c0767c68a4936399f6d171fbbe71ff49ce0d060b8351d1019726b96c0592c"
     },
     {
-      "path": "course/commissioning/releases/117/firmware/sha256/bbb7f832c65e2aa8c8973037767053c1411c612ade0b1bc676e213d2c99c8587/UCSBXRP_SPARKFUN_XRP_CONTROLLER-20261105-v1.29.0-gcsync-net1.uf2",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware/sha256/bbb7f832c65e2aa8c8973037767053c1411c612ade0b1bc676e213d2c99c8587/UCSBXRP_SPARKFUN_XRP_CONTROLLER-20261105-v1.29.0-gcsync-net1.uf2",
+      "path": "course/commissioning/releases/118/firmware/sha256/bbb7f832c65e2aa8c8973037767053c1411c612ade0b1bc676e213d2c99c8587/UCSBXRP_SPARKFUN_XRP_CONTROLLER-20261105-v1.29.0-gcsync-net1.uf2",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware/sha256/bbb7f832c65e2aa8c8973037767053c1411c612ade0b1bc676e213d2c99c8587/UCSBXRP_SPARKFUN_XRP_CONTROLLER-20261105-v1.29.0-gcsync-net1.uf2",
       "bytes": 1789952,
       "sha256": "bbb7f832c65e2aa8c8973037767053c1411c612ade0b1bc676e213d2c99c8587"
     },
     {
-      "path": "course/commissioning/releases/117/firmware/sha256/f3c3b6a62d2d7e944f336bc2ec73393f00adfbb56b6fa7440ba7ee3d5ad5b49d/nuke_universal.uf2",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware/sha256/f3c3b6a62d2d7e944f336bc2ec73393f00adfbb56b6fa7440ba7ee3d5ad5b49d/nuke_universal.uf2",
+      "path": "course/commissioning/releases/118/firmware/sha256/f3c3b6a62d2d7e944f336bc2ec73393f00adfbb56b6fa7440ba7ee3d5ad5b49d/nuke_universal.uf2",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware/sha256/f3c3b6a62d2d7e944f336bc2ec73393f00adfbb56b6fa7440ba7ee3d5ad5b49d/nuke_universal.uf2",
       "bytes": 114688,
       "sha256": "f3c3b6a62d2d7e944f336bc2ec73393f00adfbb56b6fa7440ba7ee3d5ad5b49d"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/docs/firmware/BUILD_PROVENANCE.md",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/docs/firmware/BUILD_PROVENANCE.md",
+      "path": "course/commissioning/releases/118/firmware-source/docs/firmware/BUILD_PROVENANCE.md",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/docs/firmware/BUILD_PROVENANCE.md",
       "bytes": 8053,
       "sha256": "920e26925af51f76cff7dcf8af651dfd106dade5bf4be5fc063006d0d740698f"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/docs/firmware/HISTORICAL_DIAGNOSTIC.md",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/docs/firmware/HISTORICAL_DIAGNOSTIC.md",
+      "path": "course/commissioning/releases/118/firmware-source/docs/firmware/HISTORICAL_DIAGNOSTIC.md",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/docs/firmware/HISTORICAL_DIAGNOSTIC.md",
       "bytes": 1991,
       "sha256": "0167e8b00341d41d2ea8cea852c902dbf56fedf317090a309453b1c89ef74bca"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/docs/firmware/NATIVE_NET_QUALIFICATION.json",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/docs/firmware/NATIVE_NET_QUALIFICATION.json",
+      "path": "course/commissioning/releases/118/firmware-source/docs/firmware/NATIVE_NET_QUALIFICATION.json",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/docs/firmware/NATIVE_NET_QUALIFICATION.json",
       "bytes": 4824,
       "sha256": "e40ec63ec604d22d1482ca71c1474aed952a8ebaf1c6666b8cef4e3a724aa98b"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/docs/firmware/NATIVE_QUALIFICATION.json",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/docs/firmware/NATIVE_QUALIFICATION.json",
+      "path": "course/commissioning/releases/118/firmware-source/docs/firmware/NATIVE_QUALIFICATION.json",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/docs/firmware/NATIVE_QUALIFICATION.json",
       "bytes": 3526,
       "sha256": "cf815a3c67d6710987c61d73cb67ae33afc368ab6f0c93d062fa17377e0c032b"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/docs/firmware/UPSTREAM_NOTICES.md",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/docs/firmware/UPSTREAM_NOTICES.md",
+      "path": "course/commissioning/releases/118/firmware-source/docs/firmware/UPSTREAM_NOTICES.md",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/docs/firmware/UPSTREAM_NOTICES.md",
       "bytes": 5060,
       "sha256": "d1348b35c793f6fa6ff8aa7aeab4718c87ee643eaa52ebb0bd1cebd509710a9e"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/index.html",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/index.html",
+      "path": "course/commissioning/releases/118/firmware-source/index.html",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/index.html",
       "bytes": 5466,
       "sha256": "954063e2e617508e6724a4030def13f23fc7e618319c150bd9fb40cdd27d2129"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/scripts/firmware/build.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/scripts/firmware/build.py",
+      "path": "course/commissioning/releases/118/firmware-source/scripts/firmware/build.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/scripts/firmware/build.py",
       "bytes": 19605,
       "sha256": "bb7ce9043e96496f8300b212f14a628fdd1c257d81069ff617741c31b5c45a3d"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/scripts/firmware/compiler-compat.cmake",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/scripts/firmware/compiler-compat.cmake",
+      "path": "course/commissioning/releases/118/firmware-source/scripts/firmware/compiler-compat.cmake",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/scripts/firmware/compiler-compat.cmake",
       "bytes": 514,
       "sha256": "3c0602b0f45ef2fc897c52f5faff4e2ad9409cb55b6355e57c618e3e194af326"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/scripts/firmware/fixtures/lwip_tcp_send_0fd6c573.c",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/scripts/firmware/fixtures/lwip_tcp_send_0fd6c573.c",
+      "path": "course/commissioning/releases/118/firmware-source/scripts/firmware/fixtures/lwip_tcp_send_0fd6c573.c",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/scripts/firmware/fixtures/lwip_tcp_send_0fd6c573.c",
       "bytes": 4644,
       "sha256": "50d94db8dad47b8f4c50233e2aff4d73c6d485489d8695344be10b4c55a39295"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/scripts/firmware/gcsync-port.patch",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/scripts/firmware/gcsync-port.patch",
+      "path": "course/commissioning/releases/118/firmware-source/scripts/firmware/gcsync-port.patch",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/scripts/firmware/gcsync-port.patch",
       "bytes": 22157,
       "sha256": "a100318739c5d9eeaa7365d8a901b2c38b9ea7e90b5d2689785616cafa62e1ff"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/scripts/firmware/lwip-nonblocking-send.patch",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/scripts/firmware/lwip-nonblocking-send.patch",
+      "path": "course/commissioning/releases/118/firmware-source/scripts/firmware/lwip-nonblocking-send.patch",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/scripts/firmware/lwip-nonblocking-send.patch",
       "bytes": 1270,
       "sha256": "09df5d3550b90d623601514e6b77aa470c57d920065f7724f126d27a263c5658"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/scripts/firmware/recipe.json",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/scripts/firmware/recipe.json",
+      "path": "course/commissioning/releases/118/firmware-source/scripts/firmware/recipe.json",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/scripts/firmware/recipe.json",
       "bytes": 13433,
       "sha256": "5f6bae20bf582ae44b192a4fc1c85ebfa460faeca64a75e215c37c5228e43dfa"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/scripts/firmware/test_build.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/scripts/firmware/test_build.py",
+      "path": "course/commissioning/releases/118/firmware-source/scripts/firmware/test_build.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/scripts/firmware/test_build.py",
       "bytes": 11448,
       "sha256": "fcf03db36507bb3ae4f83a01416a8ae3363cbd8dbb969e089895ce7a14c70509"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/scripts/firmware/test_lwip_nonblocking_send.py",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/scripts/firmware/test_lwip_nonblocking_send.py",
+      "path": "course/commissioning/releases/118/firmware-source/scripts/firmware/test_lwip_nonblocking_send.py",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/scripts/firmware/test_lwip_nonblocking_send.py",
       "bytes": 10369,
       "sha256": "27837fe0ed5d4f778e13f5096624a3ebfba4dd6f5191e553ec4dd371f9c0f9c0"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/current/firmware/README.md",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/current/firmware/README.md",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/current/firmware/README.md",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/current/firmware/README.md",
       "bytes": 3792,
       "sha256": "9f7b97404fc6348bb3330f614d1de5d402b5041d183a88207bf82cc34c8aed07"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/current/release.json",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/current/release.json",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/current/release.json",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/current/release.json",
       "bytes": 5840,
-      "sha256": "d394a23ac2e0868f3cdd0c6550c8f2368a4bb35f6b634e646434b026aa9fa216"
+      "sha256": "83071b9e9037d56d4c4613d65cc0bae8aa3e71d77a8e7098131eb974d18990bd"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/MicroPython-v1.29.0-LICENSE.txt",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/MicroPython-v1.29.0-LICENSE.txt",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/MicroPython-v1.29.0-LICENSE.txt",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/MicroPython-v1.29.0-LICENSE.txt",
       "bytes": 3419,
       "sha256": "80d3459978572b5bbb1dd274a98b01a625aeff467588ad69cefdf7eb607c1306"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/Pico-SDK-BSD-3-Clause-LICENSE.txt",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/Pico-SDK-BSD-3-Clause-LICENSE.txt",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/Pico-SDK-BSD-3-Clause-LICENSE.txt",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/Pico-SDK-BSD-3-Clause-LICENSE.txt",
       "bytes": 1489,
       "sha256": "483f865953435b66c443dee7558debe3cc3cf8fcbb6a112fd9fc6a795d53f1f6"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/README.md",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/README.md",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/README.md",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/README.md",
       "bytes": 2074,
       "sha256": "7f84d576de412653ce48a3cc5cee790975ae305f66e264ba04c16d2da5645631"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/btstack/LICENSE",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/btstack/LICENSE",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/btstack/LICENSE",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/btstack/LICENSE",
       "bytes": 1721,
       "sha256": "10aa5f952979a9fa2f58bf63c1390c9795b41f8eca405ab975ab926e4d14fc5a"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/cyw43-driver/LICENSE",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/cyw43-driver/LICENSE",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/cyw43-driver/LICENSE",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/cyw43-driver/LICENSE",
       "bytes": 1654,
       "sha256": "0ce42360898b7c3f168317b559d4783b55c892751580c2a12c76b548aa5858fb"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/cyw43-driver/LICENSE.RP",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/cyw43-driver/LICENSE.RP",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/cyw43-driver/LICENSE.RP",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/cyw43-driver/LICENSE.RP",
       "bytes": 1789,
       "sha256": "67aca4f10d9edf489871f64cd8f0dcd6c5df3e4ce75bd39e1914fc54f99e40b3"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/cyw43-driver/firmware/README.md",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/cyw43-driver/firmware/README.md",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/cyw43-driver/firmware/README.md",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/cyw43-driver/firmware/README.md",
       "bytes": 1367,
       "sha256": "ef8f2117d35be65bc7153877cfca827f08ed7110c8b6b7efc058ae4c8489fb0b"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/lwip/COPYING",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/lwip/COPYING",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/lwip/COPYING",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/lwip/COPYING",
       "bytes": 1425,
       "sha256": "ef4aac92e05e87cd1cdc140870ed52206ba03d4a7fe46c1e11d7ffa6c87d252b"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/manifest.json",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/manifest.json",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/manifest.json",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/manifest.json",
       "bytes": 3786,
       "sha256": "d8a0367abb4ff1aeca3b6dd6218012990dba2a646bf3d0fc4bfeb46a73ae3c8c"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/mbedtls/LICENSE",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/mbedtls/LICENSE",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/mbedtls/LICENSE",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/mbedtls/LICENSE",
       "bytes": 29852,
       "sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/micropython-lib/LICENSE",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/micropython-lib/LICENSE",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/micropython-lib/LICENSE",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/micropython-lib/LICENSE",
       "bytes": 14363,
       "sha256": "a38cf48836aa313254cdcf3de9fb7c24da4a2eab75ead2cc0cecd998336e7800"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/pico-sdk/LICENSE.TXT",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/pico-sdk/LICENSE.TXT",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/pico-sdk/LICENSE.TXT",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/pico-sdk/LICENSE.TXT",
       "bytes": 1489,
       "sha256": "483f865953435b66c443dee7558debe3cc3cf8fcbb6a112fd9fc6a795d53f1f6"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/cmsis/stub/CMSIS/LICENSE.txt",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/cmsis/stub/CMSIS/LICENSE.txt",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/cmsis/stub/CMSIS/LICENSE.txt",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/cmsis/stub/CMSIS/LICENSE.txt",
       "bytes": 11357,
       "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/pico_btstack/LICENSE.RP",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/pico_btstack/LICENSE.RP",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/pico_btstack/LICENSE.RP",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/pico_btstack/LICENSE.RP",
       "bytes": 2281,
       "sha256": "3b9280bbfedf57d9f7793d2f9af7beb5d5c45f16b587fa3c3568aaedd16fedf4"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/pico_printf/LICENSE",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/pico_printf/LICENSE",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/pico_printf/LICENSE",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/pico-sdk/src/rp2_common/pico_printf/LICENSE",
       "bytes": 1080,
       "sha256": "3fd3a80a06465d0b4affa1d1a16e18a8d2ef42a52eb52060109ae12f1f878f72"
     },
     {
-      "path": "course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/tinyusb/LICENSE",
-      "url": "/ucsbxrp/course/commissioning/releases/117/firmware-source/vendor/licenses/firmware/tinyusb/LICENSE",
+      "path": "course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/tinyusb/LICENSE",
+      "url": "/ucsbxrp/course/commissioning/releases/118/firmware-source/vendor/licenses/firmware/tinyusb/LICENSE",
       "bytes": 1094,
       "sha256": "f878d62e47e693ea64160218edb1b9b4755f4839a3179e5bef4a6b0359399431"
     },
     {
-      "path": "course/commissioning/releases/117/manifest.json",
-      "url": "/ucsbxrp/course/commissioning/releases/117/manifest.json",
+      "path": "course/commissioning/releases/118/manifest.json",
+      "url": "/ucsbxrp/course/commissioning/releases/118/manifest.json",
       "bytes": 31027,
-      "sha256": "41a55f1f5a9d530a9d81cd96441c5ff31cbe43a31e07ce3bfcc8ee2f483a3bca"
+      "sha256": "33ec47ba096c3b6f97deea8862641bb131ed3e197e26b578fe38930152191712"
     },
     {
       "path": "course/current/examples/README.md",
@@ -1578,7 +1578,7 @@
       "path": "course/current/release.json",
       "url": "/ucsbxrp/course/current/release.json",
       "bytes": 5840,
-      "sha256": "d394a23ac2e0868f3cdd0c6550c8f2368a4bb35f6b634e646434b026aa9fa216"
+      "sha256": "83071b9e9037d56d4c4613d65cc0bae8aa3e71d77a8e7098131eb974d18990bd"
     },
     {
       "path": "course/current/starters/challenge_1_robot_curling/README.md",
@@ -2153,8 +2153,8 @@
     {
       "path": "course/current/templates/delivery_mission/README.md",
       "url": "/ucsbxrp/course/current/templates/delivery_mission/README.md",
-      "bytes": 16159,
-      "sha256": "5e66dd00164cb76de348fcb4793839f3ad619854c74c1ae85fef82e49ace81a9"
+      "bytes": 15954,
+      "sha256": "c48b2267fd5f1a174c5388e736477c8cc54aeba8d0b3af6644505bd5b956c8ad"
     },
     {
       "path": "course/current/templates/delivery_mission/clearance_map.py",
@@ -3324,7 +3324,7 @@
       "path": "guide/index.html",
       "url": "/ucsbxrp/guide/index.html",
       "bytes": 2297,
-      "sha256": "a6218470d63b33afd2059dfd14cc18ca88f5719756ed88a6d502a80861f76a38"
+      "sha256": "3316cb7aaff9844a37f5195ca77a830fd8206cd88e7255b4fc925acee780f5c6"
     },
     {
       "path": "guide-figures/01-create-project.png",
@@ -3426,121 +3426,121 @@
       "path": "ide/index.html",
       "url": "/ucsbxrp/ide/index.html",
       "bytes": 3519,
-      "sha256": "8b510a394d8c67ad9613f8cfafaec4a32afac95702d6880d446a4efb76365087"
+      "sha256": "54daf7f651e03163460c0fc6f5beced4b4369414a9cbffed0ac351b12f21d9dc"
     },
     {
       "path": "index.html",
       "url": "/ucsbxrp/index.html",
       "bytes": 4290,
-      "sha256": "89b3a9a238696af3ba2a15363371dd3eaaff6dff9c8511d589b44b8a77f7ea9c"
+      "sha256": "8e0c378d18c32929457329746dd4052d451ef208af6e35e7a4b97b5931655200"
     },
     {
       "path": "instructor/index.html",
       "url": "/ucsbxrp/instructor/index.html",
       "bytes": 1932,
-      "sha256": "16dbd0f417254ea8a832aecfc887b82f8e5a174ca4ecdd958c28462b0ad00668"
+      "sha256": "0a2f74f123266d2b80ea984054b5aa7e2146c9eae03e79682ddc606580057671"
     },
     {
       "path": "instructor/package.enc.json",
       "url": "/ucsbxrp/instructor/package.enc.json",
-      "bytes": 3971179,
-      "sha256": "434dfbf668dd0b8ebc73a85c4802af3540741899fda657a786c1be1a92999183"
+      "bytes": 3970907,
+      "sha256": "7576250acf20127d349d3e4a3c00b9641bf376a8cdf96db5a9f031efd0f718c8"
     },
     {
       "path": "instructor/walkthroughs/01_robot_curling-activity.html",
       "url": "/ucsbxrp/instructor/walkthroughs/01_robot_curling-activity.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/01_robot_curling.html",
       "url": "/ucsbxrp/instructor/walkthroughs/01_robot_curling.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/02_arena_line_circuit-activity.html",
       "url": "/ucsbxrp/instructor/walkthroughs/02_arena_line_circuit-activity.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/02_arena_line_circuit.html",
       "url": "/ucsbxrp/instructor/walkthroughs/02_arena_line_circuit.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/03_waypoint_courier-activity.html",
       "url": "/ucsbxrp/instructor/walkthroughs/03_waypoint_courier-activity.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/03_waypoint_courier.html",
       "url": "/ucsbxrp/instructor/walkthroughs/03_waypoint_courier.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/04_mapped_route-activity.html",
       "url": "/ucsbxrp/instructor/walkthroughs/04_mapped_route-activity.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/04_mapped_route.html",
       "url": "/ucsbxrp/instructor/walkthroughs/04_mapped_route.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/05_out_and_back-activity.html",
       "url": "/ucsbxrp/instructor/walkthroughs/05_out_and_back-activity.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/05_out_and_back.html",
       "url": "/ucsbxrp/instructor/walkthroughs/05_out_and_back.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/VALIDATION.html",
       "url": "/ucsbxrp/instructor/walkthroughs/VALIDATION.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/code/01_robot_curling/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/code/01_robot_curling/index.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/code/02_arena_line_circuit/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/code/02_arena_line_circuit/index.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/code/03_waypoint_courier/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/code/03_waypoint_courier/index.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/code/04_mapped_route/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/code/04_mapped_route/index.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/code/05_out_and_back/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/code/05_out_and_back/index.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/course-assets/arena-line-circuit.svg",
@@ -3636,7 +3636,7 @@
       "path": "instructor/walkthroughs/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/index.html",
       "bytes": 373,
-      "sha256": "00e4652217b450893f8d7b616f6753f1559c8e1fe2e2884855d62610591586e8"
+      "sha256": "12ef5138d5a250887eae218fc1ffb5682a367e5e4b3f6c86fc631d1fd671e8bd"
     },
     {
       "path": "instructor/walkthroughs/katex/fonts/KaTeX_AMS-Regular.ttf",
@@ -4007,8 +4007,8 @@
     {
       "path": "instructor/walkthroughs/theme.css",
       "url": "/ucsbxrp/instructor/walkthroughs/theme.css",
-      "bytes": 27358,
-      "sha256": "6b109b9366d7998a89cec3c41e8dd833e48b258e8987719a36272e7df48a9ec9"
+      "bytes": 27483,
+      "sha256": "21c125784d04acdff752cd11cd4a247b36e5c63f0d0aa0b7aa2ccab41f689500"
     },
     {
       "path": "instructor/walkthroughs/walkthrough.css",
@@ -4026,7 +4026,7 @@
       "path": "monitor/index.html",
       "url": "/ucsbxrp/monitor/index.html",
       "bytes": 2717,
-      "sha256": "b75296ff0f0517582ffcc18495b30dff3679dbc4daf5862ede9c7fd1a0d60c39"
+      "sha256": "9c50da72df8cd7d4a26fcca733b8899ee4deb36a559d2417dccf0ccfd7f0933c"
     },
     {
       "path": "orientation/figures/check-results.png",
@@ -4170,13 +4170,13 @@
       "path": "overview/index.html",
       "url": "/ucsbxrp/overview/index.html",
       "bytes": 1494,
-      "sha256": "dc1aa8c355d332754d5fa1d4dd3bf0895dfcbfaf65afb2216ff033d5832449eb"
+      "sha256": "12dad2c5da2a77422d53f09176e2fb004696f939ff22196f3165b825e124466a"
     },
     {
       "path": "reference/index.html",
       "url": "/ucsbxrp/reference/index.html",
       "bytes": 2024,
-      "sha256": "f3be2b5f53deadab7c612856f2ef409182c449b97227531ad6709e37bcf70fe7"
+      "sha256": "d125f99e448123ccbd206d8575ca13cff6ba24601990768f8180a8b4c03372b0"
     },
     {
       "path": "refresh.html",
@@ -4188,7 +4188,7 @@
       "path": "release-notes/index.html",
       "url": "/ucsbxrp/release-notes/index.html",
       "bytes": 2031,
-      "sha256": "44331cea49e707d3fdb95998519161e204426a40d2c55cc0b72f8862a768b68d"
+      "sha256": "7e71255516362053926f67d1f7c18ab732a524b20ea5e6204918f0bad5a4911a"
     },
     {
       "path": "third-party-licenses/README.txt",
@@ -4446,9 +4446,9 @@
       "path": "workspace/index.html",
       "url": "/ucsbxrp/workspace/index.html",
       "bytes": 2104,
-      "sha256": "4aca14bef31bb62197cc2d01da090ece6965b0af5ea8a0c7824be95da135fdd5"
+      "sha256": "45f27c949c543e4beeb9e894f0fcb4fe3fbeab163c4c2551cf47d5c02b985883"
     }
   ],
-  "version": "07c4368e35183007d6eb",
-  "cache_name": "ucsb-xrp-course-shell-e0caa25a45-07c4368e35183007d6eb"
+  "version": "04ef9ae58e47a9865ebf",
+  "cache_name": "ucsb-xrp-course-shell-e0caa25a45-04ef9ae58e47a9865ebf"
 }
