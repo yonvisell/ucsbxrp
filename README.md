@@ -6,5 +6,5 @@ This repository publishes the student website. Open the Guide and API from the
 website, and each project's README for its instructions. Supplied implementations
 of assigned classes are distributed as MicroPython bytecode.
 
-Release artifact: `5c1f4ceb696724defa61`. Third-party license notices are
+Release artifact: `7e754d0c2a5beeddadac`. Third-party license notices are
 in `site/third-party-licenses/README.txt`.

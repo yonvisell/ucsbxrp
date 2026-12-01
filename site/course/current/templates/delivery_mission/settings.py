@@ -1,8 +1,8 @@
 # Delivery coordinates, robot calibration, navigation and range mapping. Distances are in mm.
 from ucsb_xrp import live
 
-DELIVERY_X_MM = -150.0
-DELIVERY_Y_MM = 330.0
+DELIVERY_X_MM = 1174.0
+DELIVERY_Y_MM = 100.0
 POSITION_TOLERANCE_MM = 35.0  # Stop inside the 50 mm scoring radius, allowing for pose error.
 
 # Copy the physical XRP's measured settings from Challenge 3.
