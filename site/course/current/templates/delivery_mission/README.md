@@ -86,7 +86,7 @@ For example, in Figure 2 the selected cell at left has \(g=4\) and \(h=7\). Movi
 
 Blue cells have already been expanded (the **closed set**). Your method can use the supplied cost array without maintaining a separate closed set. Manhattan distance changes by at most one along a single step. With this heuristic, a minimum-priority cell has already attained its shortest-path cost when selected, so a later path cannot lower its cost and reinsert it.
 
-![Flowchart of the route check showing the two student methods and their calls within the supplied replanner.](figures/route-check.svg)
+![Flowchart showing when update_route requests a detour and how the replanner calls expand_one to search for a path.](figures/route-check.svg)
 
 _Figure 3. The decision in `update_route` for the active leg. After an occupancy change, the replanner also checks the legs beyond the active waypoint. Shaded boxes are your methods. Reaching the goal cell produces a candidate path. If its waypoint legs fail the clearance check, the supplied replanner can try another grid connection or repeat the search on an updated map._
 

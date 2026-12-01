@@ -174,8 +174,6 @@ class GridReplanner:
         if self.search_display:
             self.search_display.begin(self, entry, goal_cell)
 
-        # With unit steps and Manhattan distance, A* expands each cell at most once.
-        # The final call can report exhaustion. The bound also catches a stalled student search.
         for count in range(1, grid.size + 2):
             path = self.expand_one(grid, goal_cell, self.open_set, self.g, self.parent)
             if path is not None:

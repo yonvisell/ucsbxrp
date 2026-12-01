@@ -86,7 +86,6 @@ class SearchDisplay:
         self.frame["expanded"] = selections[:-1] if selected == self.frame["goal"] else selections
         if path is None:
             # Follow recorded parents to the selected cell for this intermediate view.
-            # A student's incomplete parent chain must not stall the Monitor.
             path = []
             cell = selected
             while cell is not None and 0 <= cell < planner.clearance.size and len(path) < planner.clearance.size:

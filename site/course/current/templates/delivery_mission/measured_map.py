@@ -89,7 +89,7 @@ class MeasuredMap(OccupancyMap):
         self._clear_counts[index] = count
         return count
 
-    count_clear_pass = increment_scan_count  # Name used in earlier student projects.
+    count_clear_pass = increment_scan_count  # Earlier name for increment_scan_count.
 
     def wall_echo(self, pose, range_mm):
         # Return True when a known wall could explain this range estimate.
