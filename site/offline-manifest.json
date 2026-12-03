@@ -15,16 +15,16 @@
       "sha256": "8292dc6f68954e1bf1e14b4afc06256d2c17c532ba0c0791897ce3c06f6049a9"
     },
     {
-      "path": "assets/AppNavigation-BhLDn1Fa.js",
-      "url": "/ucsbxrp/assets/AppNavigation-BhLDn1Fa.js",
+      "path": "assets/AppNavigation-eIDpDP08.js",
+      "url": "/ucsbxrp/assets/AppNavigation-eIDpDP08.js",
       "bytes": 2095,
-      "sha256": "277761724fa3c7b71160771d68642a20e100fb86be2cb78d31eba0af60d22a92"
+      "sha256": "f3bb88b809399e5dd4cddd1589e9b1d6da4820b117b440972be0f19d8a7fbcb5"
     },
     {
-      "path": "assets/AppUpdateButton-CeJhQ9gp.js",
-      "url": "/ucsbxrp/assets/AppUpdateButton-CeJhQ9gp.js",
+      "path": "assets/AppUpdateButton-CfWu-RHw.js",
+      "url": "/ucsbxrp/assets/AppUpdateButton-CfWu-RHw.js",
       "bytes": 217202,
-      "sha256": "a49d8aa0503d46d2dbe3bb0af63f5cb612364f97eeec99d10d7cbb29d2c1a99d"
+      "sha256": "bec2b0b266c87ca1c061b6464078922f4b4dade7c230cf7ddc6cf94eae65f86a"
     },
     {
       "path": "assets/CopyCode-BNePCw4g.js",
@@ -33,16 +33,16 @@
       "sha256": "c9b08886e84692fc151877eabbd245a83022745180e4d7cb94032deea68fe8c8"
     },
     {
-      "path": "assets/CourseHeader-C-FbzTSE.js",
-      "url": "/ucsbxrp/assets/CourseHeader-C-FbzTSE.js",
+      "path": "assets/CourseHeader-BJevEndE.js",
+      "url": "/ucsbxrp/assets/CourseHeader-BJevEndE.js",
       "bytes": 704,
-      "sha256": "f0f51d2ef46e35103193a754de400a1628a5787cf2fb80966348b956a14b60d6"
+      "sha256": "52eab7e04ceb919fdb7f568f1515440dbd135c375a917fac9cf2883fddd8afac"
     },
     {
-      "path": "assets/InstructorAccessGate-BuVB677a.js",
-      "url": "/ucsbxrp/assets/InstructorAccessGate-BuVB677a.js",
+      "path": "assets/InstructorAccessGate-cFNxwnYt.js",
+      "url": "/ucsbxrp/assets/InstructorAccessGate-cFNxwnYt.js",
       "bytes": 916,
-      "sha256": "285d236a2784f376c1a2cac29986e3df343fde74044943a6b8024a36dda40056"
+      "sha256": "995a4713f744ca71a482fd5fa1bfaf53c027aacffd33eead5edf53abec577ee1"
     },
     {
       "path": "assets/KaTeX_AMS-Regular-BQhdFMY1.woff2",
@@ -411,10 +411,10 @@
       "sha256": "f50e47f26642827d0911210eb6aa637e6006536dad104db89d90a060eb7bcdd5"
     },
     {
-      "path": "assets/WorkspaceTargetNotice-DS0-O874.js",
-      "url": "/ucsbxrp/assets/WorkspaceTargetNotice-DS0-O874.js",
+      "path": "assets/WorkspaceTargetNotice-C-vLxCmC.js",
+      "url": "/ucsbxrp/assets/WorkspaceTargetNotice-C-vLxCmC.js",
       "bytes": 12934,
-      "sha256": "b66ce8de374bde25b96af41b98e523913a6cd1a0cdc7ac36e9e31ac04e726135"
+      "sha256": "16b4e5ef7db48f0512963835c2495055d4a9594c715f020948cf3ec396dfee58"
     },
     {
       "path": "assets/__vite-browser-external-Cn0MOYvd.js",
@@ -441,10 +441,10 @@
       "sha256": "f77acab6f7592a54f446921de77a39876e3e1ff3697b8b971d2b39f747d40450"
     },
     {
-      "path": "assets/author-W65dyp3G.js",
-      "url": "/ucsbxrp/assets/author-W65dyp3G.js",
+      "path": "assets/author-sTYvnAbK.js",
+      "url": "/ucsbxrp/assets/author-sTYvnAbK.js",
       "bytes": 68630,
-      "sha256": "05f2a75307ca5f1a2e810df1e85ceed6f54f36238724f1a1cd452c450dd5d5cf"
+      "sha256": "f2242635b0e614a3800d93cbb99d616a3d88bd01b4a2af8d326f1b794d8e601e"
     },
     {
       "path": "assets/challenge_1-DT7Wo1dV.mpy",
@@ -471,10 +471,10 @@
       "sha256": "a0706a07a1a708e7394b955a47f9a197540594f0e708c5913dcd494618d43f76"
     },
     {
-      "path": "assets/commission-fKhV-Ymf.js",
-      "url": "/ucsbxrp/assets/commission-fKhV-Ymf.js",
+      "path": "assets/commission-C5fAP2lI.js",
+      "url": "/ucsbxrp/assets/commission-C5fAP2lI.js",
       "bytes": 123336,
-      "sha256": "9e841e4421b9eb7f5ee5f4f51fd27a3078f33a0b4b040f3b3d18d17ac8c8e844"
+      "sha256": "c54c6e85bf5df730311168aaac3284a15dc9d7930b81b9057971c3dabe678030"
     },
     {
       "path": "assets/editor-BJ215w34.css",
@@ -507,16 +507,16 @@
       "sha256": "18096efc056162b9dbb1d1e5a719ea94b901b08001fde6652f7148f99bcf1ea7"
     },
     {
-      "path": "assets/guide-D1E-AcwH.js",
-      "url": "/ucsbxrp/assets/guide-D1E-AcwH.js",
+      "path": "assets/guide-CO__jCLz.js",
+      "url": "/ucsbxrp/assets/guide-CO__jCLz.js",
       "bytes": 110384,
-      "sha256": "a18e8e39a851cd2c36d9502d6f4541a85ffd895bd72268e38421a08fa1f9592e"
+      "sha256": "1498716f73ba9fdda7df645ffe18934732bc81c66e2775e782c87b65a74c31b1"
     },
     {
-      "path": "assets/home-DqJtN5Qy.js",
-      "url": "/ucsbxrp/assets/home-DqJtN5Qy.js",
+      "path": "assets/home-CGUWG63M.js",
+      "url": "/ucsbxrp/assets/home-CGUWG63M.js",
       "bytes": 3851,
-      "sha256": "b4235285dd9548536745526a76b5218b300718b689d9087b49a192d21193f287"
+      "sha256": "c89f4ae65100334f35d2b3cc11cc59db1458453b1aa4e76724a45dcd0a42e44d"
     },
     {
       "path": "assets/ide-C1WdJ_My.css",
@@ -525,16 +525,10 @@
       "sha256": "51a4e0a3317a62aafb2880f1cbf0a697e4b081d8712fc77c46c420eedb1d95e1"
     },
     {
-      "path": "assets/ide-DbilM4Qd.js",
-      "url": "/ucsbxrp/assets/ide-DbilM4Qd.js",
+      "path": "assets/ide-CvptmqpJ.js",
+      "url": "/ucsbxrp/assets/ide-CvptmqpJ.js",
       "bytes": 1115963,
-      "sha256": "86c90474db012753e7b1ee47e19bae2acd90779882d7cb4727d8c9cdf46a4c7c"
-    },
-    {
-      "path": "assets/instructor-CWexVnT_.js",
-      "url": "/ucsbxrp/assets/instructor-CWexVnT_.js",
-      "bytes": 18937,
-      "sha256": "7cc7951c8847e35b4945bd8eb57d22ae3b92d6e1f2c04c95aef12c96317b37c6"
+      "sha256": "83647306b802a998a481a96b355c10ccfded1236181d7201acedab5af1aacf83"
     },
     {
       "path": "assets/instructor-CcUp8jeQ.css",
@@ -543,16 +537,16 @@
       "sha256": "6edcd4dbccd624a707b2b5c0d9526501c5d74a96cf0a157a926f665c5b611d97"
     },
     {
+      "path": "assets/instructor-D4BD84rj.js",
+      "url": "/ucsbxrp/assets/instructor-D4BD84rj.js",
+      "bytes": 18937,
+      "sha256": "e94d77020f4d471e582ddcea83db05db27fa9e2c0f260e58a11352c6a419661f"
+    },
+    {
       "path": "assets/json.worker-HXE_mNDT.js",
       "url": "/ucsbxrp/assets/json.worker-HXE_mNDT.js",
       "bytes": 429638,
       "sha256": "834820d7bf9afb66906824fd474b4b8b92c9004b2d27d075829f8f2a8ba54be5"
-    },
-    {
-      "path": "assets/jsonMode-DUSOu2WQ.js",
-      "url": "/ucsbxrp/assets/jsonMode-DUSOu2WQ.js",
-      "bytes": 447120,
-      "sha256": "9a8f525f22955429e5757611196540a6b47283e430848b9f4de1dfb9392f4e87"
     },
     {
       "path": "assets/jsonMode-DbpeL5iC.css",
@@ -561,16 +555,22 @@
       "sha256": "a5cbfec8d657a9e5d7e1265fa3055f77c4f79bcac0eb6c8973a8bd477546bcb1"
     },
     {
+      "path": "assets/jsonMode-Dx0bux5t.js",
+      "url": "/ucsbxrp/assets/jsonMode-Dx0bux5t.js",
+      "bytes": 447120,
+      "sha256": "eac48293be53115c2101acaa8a31717cb568348625a0737ea0f216db80c527df"
+    },
+    {
       "path": "assets/jsx-runtime-DE3RlOCf.js",
       "url": "/ucsbxrp/assets/jsx-runtime-DE3RlOCf.js",
       "bytes": 7899,
       "sha256": "f0bb0d14d7699757f1db9a87800869356dfb245599d8fa0f1031822a0e2e3853"
     },
     {
-      "path": "assets/line-circuit-progress-Dk4eIBLY.js",
-      "url": "/ucsbxrp/assets/line-circuit-progress-Dk4eIBLY.js",
+      "path": "assets/line-circuit-progress-DhUnBkW-.js",
+      "url": "/ucsbxrp/assets/line-circuit-progress-DhUnBkW-.js",
       "bytes": 4732,
-      "sha256": "4dfecefa4d489127bd835a0ef2925fa89cf3e1cf6e8bc8c15b40c971fb459fba"
+      "sha256": "b0daa3477641d123c840bdd96a409273e8760d1439f48965aaa68ec71a661051"
     },
     {
       "path": "assets/markdown-Cimd5fb3.js",
@@ -597,10 +597,10 @@
       "sha256": "e4e971623579930407f1b513f97789dc9deebdb7df55f48cfad62a5e4adbbd69"
     },
     {
-      "path": "assets/monitor-C3WTv1rX.js",
-      "url": "/ucsbxrp/assets/monitor-C3WTv1rX.js",
+      "path": "assets/monitor-C4G7ePah.js",
+      "url": "/ucsbxrp/assets/monitor-C4G7ePah.js",
       "bytes": 1343169,
-      "sha256": "9d36f34f631e5fc2549c47c87cd5e8f4ef90148d2f31ce43ccb651703a55a7e2"
+      "sha256": "30e2306974593beffaa6b27cdff2e5b0e5bb84ade27a4b2e00a9ea3812c2af5a"
     },
     {
       "path": "assets/monitor-CBenTjYd.css",
@@ -609,16 +609,22 @@
       "sha256": "0fc274f7bc3bdf15da2e5628b0d2ffa41c6ce8c19936465f40f3f04c3543d536"
     },
     {
-      "path": "assets/monitor-export-DHyp66Fo.js",
-      "url": "/ucsbxrp/assets/monitor-export-DHyp66Fo.js",
+      "path": "assets/monitor-export-D8boZQ-k.js",
+      "url": "/ucsbxrp/assets/monitor-export-D8boZQ-k.js",
       "bytes": 10803,
-      "sha256": "ac516a54db1d79f87da23825a06c95a28f27b193c01bdcea034f994487b3cb0a"
+      "sha256": "9b1a54a9a5c3e28c4f852091feca602a45d57d7721328c154dafb84544ef464f"
     },
     {
-      "path": "assets/motion-summary-DBC_us4S.js",
-      "url": "/ucsbxrp/assets/motion-summary-DBC_us4S.js",
+      "path": "assets/motion-summary-DaRI9Tg0.js",
+      "url": "/ucsbxrp/assets/motion-summary-DaRI9Tg0.js",
       "bytes": 32317,
-      "sha256": "5fb175ac9b7ae16d6dec9db391be2eb6b20a8c59d0d3e8dc7950c54be41fe717"
+      "sha256": "1f4db8f5f66b330c83cc550e728009fd8b8848200d6d1b8c2eb5a9cdca489344"
+    },
+    {
+      "path": "assets/overview-BGh0r4u4.js",
+      "url": "/ucsbxrp/assets/overview-BGh0r4u4.js",
+      "bytes": 20547,
+      "sha256": "632edcc1f426586c9b09db87da59e46e1fa4e0bbf14b44138f1b32365b187f91"
     },
     {
       "path": "assets/overview-BNSNaZwB.css",
@@ -627,16 +633,10 @@
       "sha256": "33ae6b0e92c375b88512569a2d742b9af5205c57ccda5850603f246c559162c1"
     },
     {
-      "path": "assets/overview-C46S0r8S.js",
-      "url": "/ucsbxrp/assets/overview-C46S0r8S.js",
-      "bytes": 20547,
-      "sha256": "13159ba4ffc86d59e7a2fd05cc33115af50d148e5a42dd85ed95cf024fa972c5"
-    },
-    {
-      "path": "assets/physical-target.shared-worker-BmKUN5ot.js",
-      "url": "/ucsbxrp/assets/physical-target.shared-worker-BmKUN5ot.js",
-      "bytes": 137054,
-      "sha256": "1f7e4da5210f51d9c7c2a521cb114aec1ac269ac806b72318814998b7b335147"
+      "path": "assets/physical-target.shared-worker-DjD4EXeJ.js",
+      "url": "/ucsbxrp/assets/physical-target.shared-worker-DjD4EXeJ.js",
+      "bytes": 137183,
+      "sha256": "4e4c20f4e4ff8259f7c7443b2a6264c12712f8bfbd27d1302d5e2016376d91d6"
     },
     {
       "path": "assets/preload-helper-CjWZr7BR.js",
@@ -645,10 +645,10 @@
       "sha256": "f7832cc5b5fc0e9d459181beaa4cc63dd24c520c1cf588b8862abaf221d2008f"
     },
     {
-      "path": "assets/project-files-DAb77N5T.js",
-      "url": "/ucsbxrp/assets/project-files-DAb77N5T.js",
+      "path": "assets/project-files-qymOz8fm.js",
+      "url": "/ucsbxrp/assets/project-files-qymOz8fm.js",
       "bytes": 34695,
-      "sha256": "0d379bf06db5d025da06994e7eefcb4ea3cff15375df272c37e8ba063d58d799"
+      "sha256": "41ab45dea1bac5d5e44b63db6c462a12e11322ecfa89633d62b3dc69cf23a601"
     },
     {
       "path": "assets/project-native-write-C9mdtMRZ.js",
@@ -657,10 +657,10 @@
       "sha256": "f65e469c89b0441306087afa9bc36f93bc183e5a25d1c934b2bdb310edc1b3a6"
     },
     {
-      "path": "assets/project-readme-CIUI8YpK.js",
-      "url": "/ucsbxrp/assets/project-readme-CIUI8YpK.js",
+      "path": "assets/project-readme-DwaHkK-i.js",
+      "url": "/ucsbxrp/assets/project-readme-DwaHkK-i.js",
       "bytes": 266831,
-      "sha256": "841925e15aa137110e9472200c73c93b4c006fcf8396be54bd2fe79e08805c09"
+      "sha256": "d25b148bedbc25be2f6d5501de73b834dd500999390bacc5be17fed713156c2e"
     },
     {
       "path": "assets/project-readme-jaFBazmJ.css",
@@ -675,16 +675,16 @@
       "sha256": "35231d8c434f97f87228cbcb8285b0d11f83ea2640e1bd44221cb1dca0b9d6e5"
     },
     {
+      "path": "assets/reference-Ch49RRZi.js",
+      "url": "/ucsbxrp/assets/reference-Ch49RRZi.js",
+      "bytes": 12626,
+      "sha256": "42d60cae4c4deba5dd859872e21ccb93efec6df1f6d145efa7280c4db2796d59"
+    },
+    {
       "path": "assets/reference-DQD2f7v5.css",
       "url": "/ucsbxrp/assets/reference-DQD2f7v5.css",
       "bytes": 8635,
       "sha256": "e1ee63175a742928541f939031e719f7d1b812be13394459c690864efb1b86dc"
-    },
-    {
-      "path": "assets/reference-DuLQ9_gC.js",
-      "url": "/ucsbxrp/assets/reference-DuLQ9_gC.js",
-      "bytes": 12626,
-      "sha256": "354cd7baf0c2d0bb81ba3c66755443f0d040dfde434d8adfe955c61b63b30628"
     },
     {
       "path": "assets/release-notes-BpWs76xP.css",
@@ -693,16 +693,16 @@
       "sha256": "0ebbe581726af7bae73eae267bf440d3318a47987a4bd88845a79019dffaf86e"
     },
     {
-      "path": "assets/release-notes-DUAlmMia.js",
-      "url": "/ucsbxrp/assets/release-notes-DUAlmMia.js",
-      "bytes": 18647,
-      "sha256": "9c875267dbc08dbea8cb55c3285252e9744dc3083a5aec1e12b83cabb7f80e71"
+      "path": "assets/release-notes-CvxyZjtN.js",
+      "url": "/ucsbxrp/assets/release-notes-CvxyZjtN.js",
+      "bytes": 18871,
+      "sha256": "15830d1a1ff70cd3f2fae3ce72e629c5ada2765e72880e450151951987b3e765"
     },
     {
-      "path": "assets/release-notes-FKFRXQou.js",
-      "url": "/ucsbxrp/assets/release-notes-FKFRXQou.js",
+      "path": "assets/release-notes-DrKGhOcH.js",
+      "url": "/ucsbxrp/assets/release-notes-DrKGhOcH.js",
       "bytes": 1490,
-      "sha256": "dea3ed77569d721c103f62ad64a433135da064ef6374c786ecf7d371192682ca"
+      "sha256": "79c0fa2e4ada6bf1dea7346677871bfa4e5326d43166ec9c056a88e3badad3a7"
     },
     {
       "path": "assets/rolldown-runtime-CbXtAM7H.js",
@@ -717,28 +717,28 @@
       "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021"
     },
     {
-      "path": "assets/run-export-KMOid6lP.js",
-      "url": "/ucsbxrp/assets/run-export-KMOid6lP.js",
+      "path": "assets/run-export-CrsPyAPJ.js",
+      "url": "/ucsbxrp/assets/run-export-CrsPyAPJ.js",
       "bytes": 8786,
-      "sha256": "db4c6046190eaf1b433952bc3f8326461c123c99ed5e39b93b1070ca740b425d"
+      "sha256": "b63e1054ebe42768bec060222e550f6e4ace9a2925bc2efcd20e03ca3c147976"
     },
     {
-      "path": "assets/run-project-snapshot-DQSLp64C.js",
-      "url": "/ucsbxrp/assets/run-project-snapshot-DQSLp64C.js",
+      "path": "assets/run-project-snapshot-Bi88Xx0-.js",
+      "url": "/ucsbxrp/assets/run-project-snapshot-Bi88Xx0-.js",
       "bytes": 65702,
-      "sha256": "bc30b3a1c2b39b823ee65f7b1dac10b1b3a8aaa5b8a621bf60d3d665343f032e"
+      "sha256": "1c4c11507bfb0f5b80019a2caa1dfcdda4c4307c6fa98e64cce5cfe286066288"
     },
     {
-      "path": "assets/shared-challenge-package-COPoKqLs.js",
-      "url": "/ucsbxrp/assets/shared-challenge-package-COPoKqLs.js",
+      "path": "assets/shared-challenge-package-CPzogNJ3.js",
+      "url": "/ucsbxrp/assets/shared-challenge-package-CPzogNJ3.js",
       "bytes": 3110,
-      "sha256": "9e582a95a961b7fbd3852ebc9767da4faba27fe299008937b6fcda41eb661fba"
+      "sha256": "70362d98b644f5e9ed69be3077dab8ef949b7396f4e4aa86dad954b4de39ebe2"
     },
     {
-      "path": "assets/src-CtGxtjJI.js",
-      "url": "/ucsbxrp/assets/src-CtGxtjJI.js",
-      "bytes": 899627,
-      "sha256": "28473da8dedfd509bf1aa29980c7df9ee893d3fcb20a3752555e286805e5a123"
+      "path": "assets/src-D9olyM-n.js",
+      "url": "/ucsbxrp/assets/src-D9olyM-n.js",
+      "bytes": 899751,
+      "sha256": "e86d60d9877da9309a3c3356560e1539caa3f5f14859f3e32b460e7ce4b5ddea"
     },
     {
       "path": "assets/theme-C26KyirR.css",
@@ -759,16 +759,16 @@
       "sha256": "ac2e4febe12a2d0f93c0e2b1c93e99cce4c3292600af20f04bb867135c1734d0"
     },
     {
-      "path": "assets/use-physical-run-start-kb4fa_cK.js",
-      "url": "/ucsbxrp/assets/use-physical-run-start-kb4fa_cK.js",
+      "path": "assets/use-physical-run-start-bv6mYOhV.js",
+      "url": "/ucsbxrp/assets/use-physical-run-start-bv6mYOhV.js",
       "bytes": 38918,
-      "sha256": "4304ce013de972051053d66498d8442cd598b00307b2d5db00960e92754f5f24"
+      "sha256": "43b83ee3e5adc22b21f8fda3a5d6b566bc5f22c42dcecfdb77b11822cc8f3dca"
     },
     {
-      "path": "assets/use-project-file-policy-B13Wt3nr.js",
-      "url": "/ucsbxrp/assets/use-project-file-policy-B13Wt3nr.js",
+      "path": "assets/use-project-file-policy-Cw76oMh7.js",
+      "url": "/ucsbxrp/assets/use-project-file-policy-Cw76oMh7.js",
       "bytes": 317,
-      "sha256": "ee226149a4b8e1a33b39013e151365da198e0ed5f0b1ca58a80ab11f683ae0f6"
+      "sha256": "0a360b5748adbf1a0ce3773c361d138152488228bbec3323546ba94307d3099a"
     },
     {
       "path": "assets/use-workspace-location-EB0mcgIR.js",
@@ -777,10 +777,10 @@
       "sha256": "5d124dd5726a7130b06487e8c3241734b381d6822af672ecc856f5969b084ad1"
     },
     {
-      "path": "assets/useAppUpdateReadingPosition-gplJlRQT.js",
-      "url": "/ucsbxrp/assets/useAppUpdateReadingPosition-gplJlRQT.js",
+      "path": "assets/useAppUpdateReadingPosition-DOs8CIO6.js",
+      "url": "/ucsbxrp/assets/useAppUpdateReadingPosition-DOs8CIO6.js",
       "bytes": 836,
-      "sha256": "76b51c71d23de015546c8530835a9e72ad53d1a7e0c398edfb2a7e9c7f8d0fcf"
+      "sha256": "a180a92dbb9d076a03b6ff92f34050ca899304d73e2703cfaabf1a75b8de1066"
     },
     {
       "path": "assets/useHashTarget-41-70X4C.js",
@@ -795,10 +795,10 @@
       "sha256": "f094e991dd7a3f39bea3035a9d051db6defb1a2e95f9db93c1b89903da6e3c89"
     },
     {
-      "path": "assets/walkthrough-tools-Dih9QBDg.js",
-      "url": "/ucsbxrp/assets/walkthrough-tools-Dih9QBDg.js",
+      "path": "assets/walkthrough-tools-tdE2NXf6.js",
+      "url": "/ucsbxrp/assets/walkthrough-tools-tdE2NXf6.js",
       "bytes": 2259,
-      "sha256": "1f9f092bddcad314d7f4c803eb1344283c92f670e1314356dcc1800f9f125482"
+      "sha256": "f3226bfd91c03b58b837422b0c8c0220f9a2ecad702ae17b09f5068f457b83fe"
     },
     {
       "path": "assets/workspace-7kO5vwnh.css",
@@ -807,16 +807,16 @@
       "sha256": "9df335f1b8c4c83657912166b6e9411fffe70b5556ab8e808d99dd067271423e"
     },
     {
-      "path": "assets/workspace-C3_iDJPT.js",
-      "url": "/ucsbxrp/assets/workspace-C3_iDJPT.js",
+      "path": "assets/workspace-CsdwMcfw.js",
+      "url": "/ucsbxrp/assets/workspace-CsdwMcfw.js",
       "bytes": 10257,
-      "sha256": "9d0d5d30fac10794042eae955a28c87d9d30eaf45af8d88d97a8070b43e2aabb"
+      "sha256": "10835db19feb2982a50c1e6cb0762b3a82723ab218e9b69ab65929fdce6e7ef2"
     },
     {
-      "path": "assets/workspace-target-preference-N8zT-bow.js",
-      "url": "/ucsbxrp/assets/workspace-target-preference-N8zT-bow.js",
+      "path": "assets/workspace-target-preference-D1niFlxA.js",
+      "url": "/ucsbxrp/assets/workspace-target-preference-D1niFlxA.js",
       "bytes": 12225,
-      "sha256": "e356dbb93b1f5845cb850b26ab78c0cfa7e812d66e93d044e0f86633f48c680f"
+      "sha256": "91971ca8d94c65f42679053e3afa6541cb9c42d99f9e6e08bf83578e19b22707"
     },
     {
       "path": "assets/workspace-visibility-uzPnKvlu.js",
@@ -828,7 +828,7 @@
       "path": "author/index.html",
       "url": "/ucsbxrp/author/index.html",
       "bytes": 1947,
-      "sha256": "811f2da7def1ba26fdba9d5290afa916f966e1c1ee02f8fe419f0050fd9e256a"
+      "sha256": "37dc14d503a4da2a6bfc1e5d2940b942bc907fe7fc4c227ccf9e4ba34442d8bc"
     },
     {
       "path": "class-wifi.json",
@@ -840,7 +840,7 @@
       "path": "commission/index.html",
       "url": "/ucsbxrp/commission/index.html",
       "bytes": 1853,
-      "sha256": "47cb24d12287c2d0d916ca113db2d0a6fceb6ce0c5fe8e73fbe8b2d36a6601f7"
+      "sha256": "5c149dfbf76eda392625fb0ff2d17e169237e6a0acfd92a455351d0303f9a649"
     },
     {
       "path": "course/commissioning/releases/119/files/bootstrap/course_boot.py",
@@ -3330,7 +3330,7 @@
       "path": "guide/index.html",
       "url": "/ucsbxrp/guide/index.html",
       "bytes": 2297,
-      "sha256": "515d837ac83120735415c031d2d53f49721afd5b58aa158e0381209334a1aba8"
+      "sha256": "d4f9fb3e3ad633fcdf7355ba0a3cf1a16a218ab3435ae6fe26646d9c1dae599b"
     },
     {
       "path": "guide-figures/01-create-project.png",
@@ -3432,121 +3432,121 @@
       "path": "ide/index.html",
       "url": "/ucsbxrp/ide/index.html",
       "bytes": 3533,
-      "sha256": "59915c816cf8e5c0bf51d9d5b0af23fe669b20c34cd39703f2285e8fa0999bb2"
+      "sha256": "b5fa3cda13b1647c4b196c580478483b6025c640d49dc28a98dfc28be31f1f2d"
     },
     {
       "path": "index.html",
       "url": "/ucsbxrp/index.html",
       "bytes": 4290,
-      "sha256": "f4e61cc46192b9aa23e5f7486c4533bbc4fc9f5feff0a3ff0e44934fae8d46ba"
+      "sha256": "d148e76359313e8ad1d4c42b42974ada267dd09fe8dafcd23320a40188597645"
     },
     {
       "path": "instructor/index.html",
       "url": "/ucsbxrp/instructor/index.html",
       "bytes": 1932,
-      "sha256": "de5e05df53541f1e78b059d1a413a982692b96e660470d2df85bb55d451b3a93"
+      "sha256": "09aa7bd5181b5e8917c18db59db901f70202e2aad5b4a8df7a45bddc879d64f0"
     },
     {
       "path": "instructor/package.enc.json",
       "url": "/ucsbxrp/instructor/package.enc.json",
       "bytes": 3972731,
-      "sha256": "e55074defc39f08a85b618902eb5bb0c19a6eb9568a06bc96f9db07a9c9b1ab6"
+      "sha256": "86d3f4470f727b94730f24bc437865d5e337d9a277210f86ac151d6aa0d03a71"
     },
     {
       "path": "instructor/walkthroughs/01_robot_curling-activity.html",
       "url": "/ucsbxrp/instructor/walkthroughs/01_robot_curling-activity.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/01_robot_curling.html",
       "url": "/ucsbxrp/instructor/walkthroughs/01_robot_curling.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/02_arena_line_circuit-activity.html",
       "url": "/ucsbxrp/instructor/walkthroughs/02_arena_line_circuit-activity.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/02_arena_line_circuit.html",
       "url": "/ucsbxrp/instructor/walkthroughs/02_arena_line_circuit.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/03_waypoint_courier-activity.html",
       "url": "/ucsbxrp/instructor/walkthroughs/03_waypoint_courier-activity.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/03_waypoint_courier.html",
       "url": "/ucsbxrp/instructor/walkthroughs/03_waypoint_courier.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/04_mapped_route-activity.html",
       "url": "/ucsbxrp/instructor/walkthroughs/04_mapped_route-activity.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/04_mapped_route.html",
       "url": "/ucsbxrp/instructor/walkthroughs/04_mapped_route.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/05_out_and_back-activity.html",
       "url": "/ucsbxrp/instructor/walkthroughs/05_out_and_back-activity.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/05_out_and_back.html",
       "url": "/ucsbxrp/instructor/walkthroughs/05_out_and_back.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/VALIDATION.html",
       "url": "/ucsbxrp/instructor/walkthroughs/VALIDATION.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/code/01_robot_curling/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/code/01_robot_curling/index.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/code/02_arena_line_circuit/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/code/02_arena_line_circuit/index.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/code/03_waypoint_courier/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/code/03_waypoint_courier/index.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/code/04_mapped_route/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/code/04_mapped_route/index.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/code/05_out_and_back/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/code/05_out_and_back/index.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/course-assets/arena-line-circuit.svg",
@@ -3642,7 +3642,7 @@
       "path": "instructor/walkthroughs/index.html",
       "url": "/ucsbxrp/instructor/walkthroughs/index.html",
       "bytes": 373,
-      "sha256": "28827b5f64490e58e6f544d9956f81024f399a9030cf300c53ca03cb8b3e3f5c"
+      "sha256": "1285f384b3a67dc919da4a0432afb38d1cd71f370c8d2a68ec9961795ec47d4e"
     },
     {
       "path": "instructor/walkthroughs/katex/fonts/KaTeX_AMS-Regular.ttf",
@@ -4032,7 +4032,7 @@
       "path": "monitor/index.html",
       "url": "/ucsbxrp/monitor/index.html",
       "bytes": 2731,
-      "sha256": "a7eb57bf0308deaf680aa2fa13b97e6441e14bfc7a51c731aea519836e52271a"
+      "sha256": "0c8d12fbde0495dbc11d03165ac5ef65a13318257bf017e31eb3bd2ef6f31177"
     },
     {
       "path": "orientation/figures/check-results.png",
@@ -4176,13 +4176,13 @@
       "path": "overview/index.html",
       "url": "/ucsbxrp/overview/index.html",
       "bytes": 1494,
-      "sha256": "06e95c5d84edb94057d3859b84308868bcb956ff3c375ee7cbc551ce3a3933f9"
+      "sha256": "6ead02c78ae75f919843927ba1c73db5372e81cbcf1c51aa81f50f1463ce5b06"
     },
     {
       "path": "reference/index.html",
       "url": "/ucsbxrp/reference/index.html",
       "bytes": 2024,
-      "sha256": "f2f9084acc1fbec5ca0b7752647c0e9bdba75fa58666dc2a07d7c744be068e15"
+      "sha256": "178e803abb27269cb9c18a2b2313961a1580a1a548223d751b43453bcf607c08"
     },
     {
       "path": "refresh.html",
@@ -4194,7 +4194,7 @@
       "path": "release-notes/index.html",
       "url": "/ucsbxrp/release-notes/index.html",
       "bytes": 2031,
-      "sha256": "00c18a61382d20d087e1e4c49d7a937d4324fc4f6e9b0e187b2df68b12fe745a"
+      "sha256": "cbe29d4bdcdaf387953b55dd98b8930a39c6498156271da128a2b65cf14ac072"
     },
     {
       "path": "third-party-licenses/README.txt",
@@ -4452,9 +4452,9 @@
       "path": "workspace/index.html",
       "url": "/ucsbxrp/workspace/index.html",
       "bytes": 2104,
-      "sha256": "afd25252534b32d5b00f1f39e670ba1aabecdcefe1820656edf818318ec7a481"
+      "sha256": "7c62ca94bc72d0812ede64a93754dfde80dedaece6bdade0dce685cbeed44edb"
     }
   ],
-  "version": "db73546ceee362c038a0",
-  "cache_name": "ucsb-xrp-course-shell-e0caa25a45-db73546ceee362c038a0"
+  "version": "571d7ca7da261e7aaa2f",
+  "cache_name": "ucsb-xrp-course-shell-e0caa25a45-571d7ca7da261e7aaa2f"
 }
