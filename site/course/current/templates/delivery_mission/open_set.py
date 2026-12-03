@@ -12,9 +12,12 @@ class OpenSet:
         self.g = g                                # Used to break ties on f.
         self.selections = None                    # Virtual Monitor may record removals in order.
         self.count = 0
+        self.before_clear = None
 
     def clear(self):
         # Remove remaining open cells from the previous search without rebuilding the arrays.
+        if self.before_clear is not None:
+            self.before_clear()
         for i in range(self.count):
             self.priority[self.cells[i]] = -1
         self.count = 0

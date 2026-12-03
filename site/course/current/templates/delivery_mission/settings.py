@@ -1,6 +1,9 @@
 # Delivery coordinates, robot calibration, navigation and range mapping. Distances are in mm.
 from ucsb_xrp import live
 
+SEND_PHYSICAL_OCCUPANCY_MAP = False
+SEND_PHYSICAL_ASTAR_SEARCH = False
+
 DELIVERY_X_MM = 1174.0
 DELIVERY_Y_MM = 100.0
 POSITION_TOLERANCE_MM = 35.0  # Stop inside the 50 mm scoring radius, allowing for pose error.

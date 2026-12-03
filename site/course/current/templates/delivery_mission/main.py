@@ -3,7 +3,8 @@ from grid_replanner import GridReplanner
 from measured_map import MeasuredMap
 from occupancy_display import SearchDisplay, publish_grid, publish_route
 from robot_setup import check_mapping_and_search, make_robot
-from settings import DELIVERY_X_MM, DELIVERY_Y_MM, GPS_TIMEOUT_S, POSITION_TOLERANCE_MM, RUN_LIMIT_S
+from settings import (DELIVERY_X_MM, DELIVERY_Y_MM, GPS_TIMEOUT_S, POSITION_TOLERANCE_MM, RUN_LIMIT_S,
+                      SEND_PHYSICAL_ASTAR_SEARCH, SEND_PHYSICAL_OCCUPANCY_MAP)
 from supplied_settings import IS_PHYSICAL_XRP
 from ucsb_xrp import MotionCommand, STOP_COMMAND, elapsed_time_s, load_world
 from waypoint_follower import WaypointFollower
@@ -29,6 +30,22 @@ class DeliveryMission:
         self.elapsed_s = 0.0
         self.planner = GridReplanner(self.grid, self.destination, self.hold_position)
         check_mapping_and_search(self.planner)
+        self.physical_map = None
+        if IS_PHYSICAL_XRP and (SEND_PHYSICAL_OCCUPANCY_MAP or SEND_PHYSICAL_ASTAR_SEARCH):
+            try:
+                from ucsb_xrp_service.service import configure_grid_records
+            except ImportError:
+                configure_grid_records = None
+            if configure_grid_records is not None:
+                from clearance_map import PLANNING_CELL_MM
+                try:
+                    records = configure_grid_records(
+                        self.grid, self.planner, PLANNING_CELL_MM, lambda: round(1000 * self.elapsed_s),
+                        SEND_PHYSICAL_OCCUPANCY_MAP, SEND_PHYSICAL_ASTAR_SEARCH)
+                    self.physical_map = records.occupancy
+                    self.planner.search_display = records.search
+                except MemoryError:
+                    pass
         if not IS_PHYSICAL_XRP:
             self.planner.search_display = SearchDisplay(lambda: round(1000 * self.elapsed_s))
         self.state = robot.start(world.initial_pose)
@@ -55,8 +72,12 @@ class DeliveryMission:
                 raise MissionStopped("camera GPS fixes were lost or no longer accepted")
         if self.grid.observe(self.robot.range_sample_seq, self.state):
             self.map_dirty = True
-        if self.map_dirty and self.elapsed_s - self.display_s >= DISPLAY_PERIOD_S:
-            publish_grid(self.grid, round(1000 * self.elapsed_s))
+        if (self.map_dirty and (not IS_PHYSICAL_XRP or self.physical_map is not None)
+                and self.elapsed_s - self.display_s >= DISPLAY_PERIOD_S):
+            if IS_PHYSICAL_XRP:
+                self.physical_map.timestamp = round(1000 * self.elapsed_s)
+            else:
+                publish_grid(self.grid, round(1000 * self.elapsed_s))
             self.display_s = self.elapsed_s
             self.map_dirty = False
 
@@ -150,7 +171,7 @@ finally:
     robot.stop()
 
 mission.show_route(stopped=True)
-if mission.map_dirty:
+if mission.map_dirty and not IS_PHYSICAL_XRP:
     publish_grid(mission.grid, round(1000 * mission.elapsed_s))
 pose = mission.state.pose
 print("Delivery mission: {}. Estimated axle position ({:.0f}, {:.0f}) mm, elapsed {:.1f} s.".format(
