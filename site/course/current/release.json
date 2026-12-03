@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "release_id": "2026.12-dev.120",
-  "release_sequence": 120,
+  "release_id": "2026.12-dev.121",
+  "release_sequence": 121,
   "status": "development",
   "application_version": "0.1.0",
   "course_api_revision": "0.8.0-draft",
