@@ -41,6 +41,7 @@ class OccupancyMap:
         self.rows = [0] * row_count
         self.free_rows = [0] * row_count
         self._changed = False
+        self.occupied_changed = False
 
     def cell_at(self, x_mm, y_mm):
         # Return the (column, row) containing the arena position (x_mm, y_mm),
@@ -77,7 +78,8 @@ class OccupancyMap:
         # Output: True if the stored state changed, False if it already had that value.
         if state not in (UNKNOWN, FREE, OCCUPIED):
             raise ValueError("Unknown cell state")
-        if self.state(cell) == state:
+        previous = self.state(cell)
+        if previous == state:
             return False
         column, row = cell
         bit = self.column_bits[column]
@@ -88,6 +90,8 @@ class OccupancyMap:
         elif state == FREE:
             self.free_rows[row] |= bit
         self._changed = True
+        if previous == OCCUPIED or state == OCCUPIED:
+            self.occupied_changed = True
         return True
 
     def mark_occupied(self, column, row):

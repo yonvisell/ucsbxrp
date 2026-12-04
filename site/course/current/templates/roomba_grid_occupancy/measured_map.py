@@ -62,6 +62,8 @@ class MeasuredMap(OccupancyMap):
     def for_world(cls, world):
         # Return an empty MeasuredMap for the selected world. Use its bounds in mm
         # and the floor's wall settings in world.json.
+        if hasattr(world, "range_includes_walls"):
+            return cls(world.bounds_mm, world.boundary_walls, range_includes_walls=world.range_includes_walls)
         with open("world.json") as source:
             catalog = json.load(source)
         for floor in catalog["worlds"]:

@@ -4,17 +4,18 @@ import json
 from supplied_settings import IS_PHYSICAL_XRP
 
 _snapshot_number = 0
+_last_waypoints = None
+_route_coordinates = ""
 # The physical service retains the last 160 log lines. Short pieces limit the heap
 # occupied by this history. Virtual XRP can use most of its 512-character line.
 _part_chars = 128 if IS_PHYSICAL_XRP else 448
 _first_wide_mask = 1 << 53
 
 
-def _send(label, frame):
+def _send(label, payload):
     # Encode one timestamped update. Split long messages at known boundaries so
     # Monitor can discard an incomplete update and retain the last complete one.
     global _snapshot_number
-    payload = json.dumps(frame, separators=(",", ":"))
     if len(payload) <= _part_chars or (not IS_PHYSICAL_XRP and len(label) + 1 + len(payload) < 512):
         print(label, payload)
         return
@@ -35,19 +36,31 @@ def _wire_rows(rows, columns):
 
 def publish_grid(grid, elapsed_ms):
     # Send a complete measured map, including FREE cells and cells that lost a hit.
-    _send("@roomba-grid", {
+    _send("@roomba-grid", json.dumps({
         "tMs": elapsed_ms, "origin": [grid.bounds[0], grid.bounds[1]], "cell_mm": grid.cell_mm,
         "columns": grid.columns, "rows": _wire_rows(grid.rows, grid.columns),
         "free_rows": _wire_rows(grid.free_rows, grid.columns),
-    })
+    }, separators=(",", ":")))
 
 
 def publish_route(origin, waypoints, active_index, elapsed_ms, search_ms=None):
     # Send the issued route in mm. A null active index marks its end.
+    if IS_PHYSICAL_XRP:
+        # The controller retains this waypoint list until it issues a replacement route.
+        # Format its geometry once. Each route event identifies the active waypoint (-1 at Stop).
+        global _last_waypoints, _route_coordinates
+        if waypoints is not _last_waypoints:
+            _route_coordinates = " ".join("%.1f,%.1f" % (x, y) for x, y in waypoints)
+            _last_waypoints = waypoints
+        _send("@delivery-route", "!%d %d %d %.1f,%.1f %s" % (
+            elapsed_ms, -1 if active_index is None else active_index,
+            -1 if search_ms is None or active_index is None else search_ms,
+            origin[0], origin[1], _route_coordinates))
+        return
     frame = {"tMs": elapsed_ms, "from": origin, "waypoints": waypoints, "activeIndex": active_index}
     if search_ms is not None and active_index is not None:
         frame["searchMs"] = search_ms  # Timestamp of the Virtual XRP cell path used for this route.
-    _send("@delivery-route", frame)
+    _send("@delivery-route", json.dumps(frame, separators=(",", ":")))
 
 
 class SearchDisplay:
@@ -97,7 +110,7 @@ class SearchDisplay:
             if path and path[0] != self.frame["entry"]:
                 path = []
         self.frame["path"] = path
-        _send("@delivery-search", self.frame)
+        _send("@delivery-search", json.dumps(self.frame, separators=(",", ":")))
         if finished:
             self.path_ms = self.frame["tMs"] if path else None
             queue.selections = None

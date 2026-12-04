@@ -1,10 +1,10 @@
 # Plan a route from the XRP's axle position to the delivery point using the measured map.
 from array import array
-from clearance_map import ClearanceMap, CORNER_TOLERANCE_MM
+from clearance_map import ClearanceMap, CORNER_TOLERANCE_MM, PLANNING_RESERVE_MM
 from open_set import OpenSet
 
-NO_PARENT = -1           # The entry cell has no predecessor on its path.
-EXPANSIONS_PER_STEP = 4  # Service sensing and localization after this many A* expansions.
+# During A*, by default the XRP is stopped
+EXPANSIONS_PER_STEP = 4  # Number of cells to expand between sensor and pose updates while the XRP holds position.
 
 
 def heuristic(grid, cell, goal_cell):
@@ -26,7 +26,7 @@ class GridReplanner:
         self.search_display = None  # Virtual XRP can record the actual A* queue.
         size = self.clearance.size  # Number of cells on the planning grid.
         self.g = array('i', [size] * size)           # Best path cost from the entry, in steps.
-        self.parent = array('i', [NO_PARENT] * size)  # Preceding cell on each best path.
+        self.parent = array('i', [-1] * size)  # Preceding cell on each best path.
         self.open_set = OpenSet(size, self.g)         # Discovered cells awaiting expansion.
 
     def update_route(self, axle, active_waypoint):
@@ -53,7 +53,7 @@ class GridReplanner:
         #              for the remaining cost h in steps. open_set.count is the number of entries.
         #   g          g[cell] is the best cost found from the entry, in grid steps.
         #              It starts at 0 for the entry and at grid.size for unreached cells.
-        #   parent     parent[cell] is the preceding cell on that path. The entry has NO_PARENT.
+        #   parent     parent[cell] is the preceding cell on that path. The entry has no predecessor and stores -1.
         # Output
         #   Return None to continue searching, [] when the open set is exhausted, or the
         #   ordered list of cell indices from entry to goal_cell when the goal is selected.
@@ -106,6 +106,7 @@ class GridReplanner:
         # Supplied routing procedure. Return waypoints (x, y) in mm ending at self.goal,
         # or [] if no tested connection yields a route on the current map.
         grid = self.clearance
+        grid.planning_radius = grid.radius + PLANNING_RESERVE_MM
         axle = self.hold_position()
         while True:
             if grid.clear_leg(axle, self.goal):
@@ -157,7 +158,10 @@ class GridReplanner:
             # hold_position keeps sensing and enforces the mission time limit during retries.
             moved = (latest_axle[0] - axle[0]) ** 2 + (latest_axle[1] - axle[1]) ** 2
             if not retry and grid.measured.rows == grid.search_rows and moved <= CORNER_TOLERANCE_MM ** 2:
-                return []
+                if grid.planning_radius == grid.radius:
+                    return []
+                # A narrow passage may admit the chassis without the extra planning reserve.
+                grid.planning_radius = grid.radius
             axle = latest_axle
 
     def search_grid(self, entry, goal_cell):
@@ -168,7 +172,7 @@ class GridReplanner:
         for cell in range(grid.size):
             self.g[cell] = grid.size  # A shortest path can use at most grid.size - 1 steps.
         self.g[entry] = 0
-        self.parent[entry] = NO_PARENT
+        self.parent[entry] = -1
         h = heuristic(grid, entry, goal_cell)
         self.open_set.insert_or_update(entry, h)
         if self.search_display:

@@ -41,6 +41,8 @@ class ProjectWorld:
         "_obstacles",
         "_features",
         "_markers",
+        "boundary_walls",
+        "range_includes_walls",
     )
 
     def __init__(self, item):
@@ -53,6 +55,11 @@ class ProjectWorld:
         if not isinstance(self._label, str) or not self._label:
             raise ValueError("a world must have a label")
         self._bounds_mm = _bounds(item.get("bounds"), "bounds")
+        self.boundary_walls = item.get("boundary_walls", True)
+        range_sensor = item.get("range_sensor")
+        self.range_includes_walls = (
+            range_sensor.get("include_arena_boundary", True) if isinstance(range_sensor, dict) else True
+        )
 
         pose = item.get("initial_pose", {})
         if not isinstance(pose, dict):
@@ -167,7 +174,7 @@ def load_world(path="world.json", world_id=None):
         if source is None:
             raise first_error
     try:
-        catalog = json.loads(source.read())
+        catalog = json.load(source)
     finally:
         source.close()
     if not isinstance(catalog, dict) or not isinstance(catalog.get("worlds"), list):

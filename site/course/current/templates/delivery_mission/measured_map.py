@@ -1,7 +1,7 @@
 # Update the occupancy grid from ultrasound scans and check clearance for a proposed motion.
 
-import json
 from math import ceil, cos, floor, pi, sin
+from sys import platform
 
 from occupancy_map import OCCUPIED, OccupancyMap
 from occupancy_update import CLEAR_PASSES, update_occupancy
@@ -12,8 +12,12 @@ from settings import (BEAM_HALF_ANGLE_DEG, CELL_MM, MAP_RANGE_MM, MIN_RANGE_MM,
 if type(CLEAR_PASSES) is not int or not 1 <= CLEAR_PASSES <= 255:
     raise ValueError("Set CLEAR_PASSES in occupancy_update.py to a whole number from 1 to 255.")
 
-CONE_COS = cos(BEAM_HALF_ANGLE_DEG * pi / 180)
-CONE_SIN = sin(BEAM_HALF_ANGLE_DEG * pi / 180)
+# Strong echoes from the physical perimeter remain detectable beyond the nominal
+# beam. Use a 15-degree half-angle only to decide whether a known wall explains
+# a return. Occupancy updates still project the measured range along the beam centerline.
+_WALL_HALF_ANGLE_DEG = max(15.0, BEAM_HALF_ANGLE_DEG) if platform == "rp2" else BEAM_HALF_ANGLE_DEG
+CONE_COS = cos(_WALL_HALF_ANGLE_DEG * pi / 180)
+CONE_SIN = sin(_WALL_HALF_ANGLE_DEG * pi / 180)
 
 
 def step_blocked(x, y, dx, dy, travel, left, bottom, right, top):
@@ -56,12 +60,20 @@ class MeasuredMap(OccupancyMap):
         # A custom floor can return an ultrasound echo from its perimeter even if the wheels can cross it.
         self._known_wall_echoes = boundary_walls if range_includes_walls is None else range_includes_walls
         self._clear_counts = bytearray(self.columns * len(self.rows))
+        # Physical ultrasound can miss a flat obstacle when the beam runs along its face.
+        # Retain the beam axis of the most recent hit in each cell (one byte per cell).
+        self._hit_axis = bytearray(len(self._clear_counts)) if platform == "rp2" else None
+        self._scan_axis = None
         self._last_sequence = None
 
     @classmethod
     def for_world(cls, world):
         # Return an empty MeasuredMap for the selected world. Use its bounds in mm
         # and the floor's wall settings in world.json.
+        if hasattr(world, "range_includes_walls"):
+            return cls(world.bounds_mm, world.boundary_walls, range_includes_walls=world.range_includes_walls)
+        # Earlier robot installations expose the bounds but omit the two wall settings.
+        import json
         with open("world.json") as source:
             catalog = json.load(source)
         for floor in catalog["worlds"]:
@@ -81,10 +93,16 @@ class MeasuredMap(OccupancyMap):
         self.reset_scan_count(cell)
 
     def increment_scan_count(self, cell):
-        # Count one scan whose beam centerline crossed this occupied cell.
+        # Count one scan whose beam centerline crossed this occupied cell. On the physical
+        # XRP, the axis must be within 45 degrees of the last hit's axis to count as clearing evidence.
         # cell is a (column, row) index. Return the updated count, up to CLEAR_PASSES.
         col, row = cell
         index = row * self.columns + col
+        if self._scan_axis is not None:
+            difference = abs(self._scan_axis - self._hit_axis[index])
+            # The 256 directions span a half-turn, so either direction along the same line qualifies.
+            if 64 < difference < 192:
+                return self._clear_counts[index]
         count = min(CLEAR_PASSES, self._clear_counts[index] + 1)
         self._clear_counts[index] = count
         return count
@@ -100,16 +118,17 @@ class MeasuredMap(OccupancyMap):
         xmin, ymin, xmax, ymax = self.bounds
         if not (xmin <= x <= xmax and ymin <= y <= ymax):
             return False
-        nearest_gap = float("inf")
         for gap, normal, tangent in ((x - xmin, -ux, uy), (xmax - x, ux, uy),
                                      (y - ymin, -uy, ux), (ymax - y, uy, ux)):
-            # The most direct ray is the wall normal when it falls inside the cone.
-            # Otherwise it is the cone edge aimed more nearly towards that wall.
-            projection = 1.0 if normal >= CONE_COS else normal * CONE_COS + abs(tangent) * CONE_SIN
-            if projection > 0:
-                # Perpendicular distance stays meaningful when a ray grazes the wall.
-                nearest_gap = min(nearest_gap, gap - range_mm * projection)
-        return abs(nearest_gap) <= WALL_TOLERANCE_MM
+            # Project the entire arc of possible echo positions onto the wall normal.
+            # An oblique return can come from either edge of the beam or anywhere between.
+            width = abs(tangent) * CONE_SIN
+            middle = normal * CONE_COS
+            high = 1.0 if normal >= CONE_COS else middle + width
+            low = -1.0 if normal <= -CONE_COS else middle - width
+            if high > 0 and range_mm * low - WALL_TOLERANCE_MM <= gap <= range_mm * high + WALL_TOLERANCE_MM:
+                return True
+        return False
 
     def observe(self, sequence, state):
         # Process each numbered scan once. sequence is the scan number (or None).
@@ -125,7 +144,13 @@ class MeasuredMap(OccupancyMap):
             hit_cell = None  # The known wall can explain this echo without an interior obstacle.
         self._changed = False
         if crossed_cells or hit_cell is not None:
+            if self._hit_axis is not None:
+                self._scan_axis = round(state.pose.heading_rad * (256 / pi)) & 255
+                if hit_cell is not None:
+                    col, row = hit_cell
+                    self._hit_axis[row * self.columns + col] = self._scan_axis
             update_occupancy(self, crossed_cells, hit_cell)
+            self._scan_axis = None
         return self._changed
 
     def can_move(self, pose, speed_mm_s):

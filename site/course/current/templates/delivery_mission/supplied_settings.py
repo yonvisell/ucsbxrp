@@ -18,7 +18,8 @@ PHYSICAL_ROBOT_SETTINGS = dict(
     left_speed_command_gain=LEFT_SPEED_COMMAND_GAIN,
     right_speed_command_gain=RIGHT_SPEED_COMMAND_GAIN,
     wheel_speed_kp=0.001,
-    wheel_speed_ki=0.0,
+    wheel_speed_ki=0.004,
+    wheel_speed_filter_time_constant_ms=20.0,
     wheel_speed_kd=0.0,
     max_drive_command=0.55,
 )

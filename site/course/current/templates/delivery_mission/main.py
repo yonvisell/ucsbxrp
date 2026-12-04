@@ -10,7 +10,13 @@ from ucsb_xrp import MotionCommand, STOP_COMMAND, elapsed_time_s, load_world
 from waypoint_follower import WaypointFollower
 
 ROUTE_CHECK_MM = 25.0   # Recheck the approach as the estimated axle position changes.
-DISPLAY_PERIOD_S = 1.0 if IS_PHYSICAL_XRP else 0.4  # Minimum interval between changed map snapshots.
+DISPLAY_PERIOD_S = 0.4  # Virtual XRP map display interval.
+if IS_PHYSICAL_XRP and SEND_PHYSICAL_OCCUPANCY_MAP:
+    import settings
+    rate_hz = getattr(settings, "PHYSICAL_MAP_RATE_HZ", 1.0)  # Earlier settings files used a fixed 1 Hz.
+    if rate_hz <= 0:
+        raise ValueError("Set PHYSICAL_MAP_RATE_HZ above zero when physical occupancy telemetry is enabled.")
+    DISPLAY_PERIOD_S = 1.0 / rate_hz
 
 
 class MissionStopped(Exception):
@@ -55,7 +61,6 @@ class DeliveryMission:
         self.checked_target = None
         self.checked_x = self.state.pose.x_mm
         self.checked_y = self.state.pose.y_mm
-        self.checked_rows = self.grid.rows[:]  # Occupied cells at the last route check.
         self.route_origin = None  # The first route is issued after the starting pose is available.
 
     def step(self, command):
@@ -66,9 +71,11 @@ class DeliveryMission:
             raise MissionStopped("time limit")
         if IS_PHYSICAL_XRP:
             capture_ms = self.localization.gps_capture_time_ms
-            if capture_ms is None and self.elapsed_s >= GPS_TIMEOUT_S:
-                raise MissionStopped("no camera GPS fix received and accepted at the start")
-            if capture_ms is not None and elapsed_time_s(self.state.measurements.time_ms, capture_ms) >= GPS_TIMEOUT_S:
+            if capture_ms is None:
+                if self.elapsed_s >= GPS_TIMEOUT_S:
+                    raise MissionStopped("no camera GPS fix received and accepted at the start")
+                return  # A scan needs a registered arena pose before it can update the map.
+            if elapsed_time_s(self.state.measurements.time_ms, capture_ms) >= GPS_TIMEOUT_S:
                 raise MissionStopped("camera GPS fixes were lost or no longer accepted")
         if self.grid.observe(self.robot.range_sample_seq, self.state):
             self.map_dirty = True
@@ -95,9 +102,6 @@ class DeliveryMission:
         search = self.planner.search_display
         publish_route(self.route_origin, self.follower.waypoints, active, round(1000 * self.elapsed_s),
                       search.path_ms if search else None)
-        if IS_PHYSICAL_XRP and active is not None:
-            x, y = self.follower.waypoints[active]
-            print("Waypoint {}/{}: ({:.0f}, {:.0f}) mm".format(active + 1, len(self.follower.waypoints), x, y))
 
     def reverse_step(self, speed):
         # Apply the backward speed requested by the replanner and return the new robot state.
@@ -135,12 +139,12 @@ class DeliveryMission:
                 continue
             target = self.follower.waypoints[navigation.goal_index]
             dx, dy = pose.x_mm - self.checked_x, pose.y_mm - self.checked_y
-            map_changed = self.grid.rows != self.checked_rows
+            map_changed = self.grid.occupied_changed
             if (target is not self.checked_target or map_changed
                     or dx * dx + dy * dy >= ROUTE_CHECK_MM ** 2):
                 self.checked_target = target
                 self.checked_x, self.checked_y = pose.x_mm, pose.y_mm
-                self.checked_rows[:] = self.grid.rows
+                self.grid.occupied_changed = False  # Further hits or clearings during search request another check.
                 waypoints = self.planner.update_route((pose.x_mm, pose.y_mm), target)
                 if waypoints is None and map_changed:
                     waypoints = self.planner.check_upcoming_legs(self.follower.waypoints, navigation.goal_index)

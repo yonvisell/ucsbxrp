@@ -170,9 +170,12 @@ class XRPBot:
                 raise TypeError("include_reflectance must be True or False")
 
         range_mm = None
+        triggered_range = False
         if include_range:
             self._check_range_scope()
+            previous = self._range.snapshot
             snapshot = self._range.read()
+            triggered_range = snapshot is not previous
             check_stop()  # A Stop request may have arrived during the echo wait.
             if snapshot[0] > self._range_baseline:
                 self._range_snapshot = snapshot
@@ -206,13 +209,11 @@ class XRPBot:
                 range_sampled=include_range,
                 range_seq=self.range_sample_seq if include_range else None,
                 reflectance_sampled=include_reflectance,
-                # Range is part of the control decision. Keep optional
-                # battery/IMU I2C reads out of that critical path; their last
-                # snapshot remains available and the next non-range read
-                # refreshes it immediately when due.
+                # Refresh diagnostics between ultrasound transmissions so an
+                # echo wait and an IMU read do not occupy the same step.
                 diagnostics=(
                     None
-                    if include_range or include_reflectance
+                    if triggered_range or include_reflectance
                     else self._read_diagnostics(now_ms)
                 ),
             )

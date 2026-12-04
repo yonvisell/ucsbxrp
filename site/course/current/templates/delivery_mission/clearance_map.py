@@ -1,10 +1,13 @@
 # Test axle clearance and relate planning cells to positions in the arena.
 from math import ceil, floor, sqrt
+from sys import platform
 from settings import TURN_RADIUS_MM
 
 PLANNING_CELL_MM = 100       # Distance between neighboring planning centers.
 TRACKING_ALLOWANCE_MM = 12   # Additional distance beyond the chassis footprint.
 CORNER_TOLERANCE_MM = 25     # Acceptance radius for an intermediate waypoint.
+# On the physical XRP, allow one waypoint tolerance for tracking error at measured obstacles.
+PLANNING_RESERVE_MM = CORNER_TOLERANCE_MM if platform == "rp2" else 0
 
 
 def follows_grid_path(start, points, first, last):
@@ -69,6 +72,7 @@ class ClearanceMap:
         self.bounds = measured.bounds
         xmin, ymin, xmax, ymax = self.bounds
         self.radius = TURN_RADIUS_MM + TRACKING_ALLOWANCE_MM
+        self.planning_radius = self.radius
         self.columns = ceil((xmax - xmin) / PLANNING_CELL_MM)
         self.height = ceil((ymax - ymin) / PLANNING_CELL_MM)
         self.size = self.columns * self.height
@@ -100,18 +104,20 @@ class ClearanceMap:
         # Test the continuous leg from the actual axle to a waypoint against the live map.
         return self.segment_clear(start[0], start[1], end[0], end[1], self.measured.rows, True)
 
-    def segment_clear(self, x, y, ex, ey, rows, from_axle=False):
-        # Return True if the swept disk clears all occupied cell areas and known walls.
+    def segment_clear(self, x, y, ex, ey, rows, from_axle=False, radius=None):
+        # radius can include additional clearance at measured obstacles when choosing a route.
+        # The distance required at the surveyed walls is the same for planning and driving.
         xmin, ymin, xmax, ymax = self.bounds
-        radius = self.radius
+        if radius is None:
+            radius = self.radius
         left, right = min(x, ex) - radius, max(x, ex) + radius
         bottom, top = min(y, ey) - radius, max(y, ey) + radius
         # If the axle starts inside the tracking allowance along a wall, it may
         # move back into the arena provided the chassis itself fits at the start.
-        start_radius = TURN_RADIUS_MM if from_axle else radius
+        start_radius = TURN_RADIUS_MM if from_axle else self.radius
         if not (xmin + start_radius < x < xmax - start_radius and
                 ymin + start_radius < y < ymax - start_radius and
-                xmin + radius < ex < xmax - radius and ymin + radius < ey < ymax - radius):
+                xmin + self.radius < ex < xmax - self.radius and ymin + self.radius < ey < ymax - self.radius):
             return False
         size = self.measured.cell_mm
         first = max(0, ceil((left - xmin) / size) - 1)
@@ -138,7 +144,8 @@ class ClearanceMap:
         for dc, dr in ((1, 0), (0, 1), (-1, 0), (0, -1)):
             nc, nr = col + dc, row + dr
             if 0 <= nc < self.columns and 0 <= nr < self.height:
-                if self.segment_clear(self.x[col], self.y[row], self.x[nc], self.y[nr], self.search_rows):
+                if self.segment_clear(self.x[col], self.y[row], self.x[nc], self.y[nr],
+                                      self.search_rows, False, self.planning_radius):
                     yield nr * self.columns + nc
 
     def connections(self, point, from_axle=False):
@@ -151,7 +158,8 @@ class ClearanceMap:
         for nr in range(max(0, row - 1), min(self.height, row + 2)):
             for nc in range(max(0, col - 1), min(self.columns, col + 2)):
                 cx, cy = self.x[nc], self.y[nr]
-                if self.segment_clear(x, y, cx, cy, self.search_rows, from_axle):
+                if self.segment_clear(x, y, cx, cy, self.search_rows,
+                                      from_axle, self.planning_radius):
                     options.append(((cx - x) ** 2 + (cy - y) ** 2, nr * self.columns + nc))
         options.sort()
         return [pair[1] for pair in options]
@@ -175,7 +183,7 @@ class ClearanceMap:
                 if not follows_grid_path(start, points, first, i):
                     continue
                 if self.segment_clear(start[0], start[1], point[0], point[1],
-                                      rows, not route):
+                                      rows, not route, self.planning_radius):
                     break
             else:
                 return None
@@ -187,7 +195,8 @@ class ClearanceMap:
                 nx, ny = points[1]
                 point = ((2 * point[0] + nx) / 3, (2 * point[1] + ny) / 3)
                 if ((point[0] - start[0]) ** 2 + (point[1] - start[1]) ** 2 <= CORNER_TOLERANCE_MM ** 2
-                        or not self.segment_clear(start[0], start[1], point[0], point[1], rows, True)):
+                        or not self.segment_clear(start[0], start[1], point[0], point[1],
+                                                  rows, True, self.planning_radius)):
                     return None
             route.append(point)
             start = point
